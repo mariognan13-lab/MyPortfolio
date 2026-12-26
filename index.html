@@ -1,17 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Portfolio of Mario Seelam, a Computer Science student and software developer working on algorithms, web development, machine learning, and cloud projects."
-    />
-    <title>Mario Seelam — Computer Science & Software Developer Portfolio</title>
+    <meta name="description" content="Mario Seelam, software developer and Computer Science student at PVPSIT. Explore Traffic IQ, Rice Yield Predictor and CrimeAlert Pulse, and download my resume." />
+    <title>Mario Seelam — Software Developer</title>
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <script>
+      try {
+        document.documentElement.classList.toggle('dark', localStorage.getItem('theme') !== 'light');
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-
