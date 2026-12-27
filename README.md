@@ -16,6 +16,7 @@ The development server runs at http://localhost:3000. No API keys are required.
 - `npm run lint` checks TypeScript.
 - `npm run build` creates the static site in `dist/`.
 - `npm run preview` serves the production build locally.
+- `npm test` runs Chromium interaction and accessibility checks. Install the browser once with `npx playwright install chromium`. The suite starts and stops its own Vite server on port 3178.
 
 Netlify uses the build and publishing settings in `netlify.toml`.
 
@@ -29,8 +30,12 @@ Netlify uses the build and publishing settings in `netlify.toml`.
 
 Edit `src/data.ts` for links, project descriptions, skills, education and credentials. Each project uses an original illustration at `public/projects/<id>.webp`. Keep IDs stable for bookmarked links and the interactive skills map. Update `public/resume.pdf` separately when changing résumé content.
 
-Use Ctrl+K or Cmd+K to search projects and credentials. The theme preference is saved locally. The contact form opens a mail draft in the visitor’s email client.
+Use Ctrl+K or Cmd+K to search projects, credentials and skills. Use the up and down arrows to browse results and Enter to follow a result. Skill tags link to topics in `src/knowledge.ts`. When adding a new tag, include it in `skillTopics` there.
+
+The palette button opens Appearance. Visitors can choose System, Light or Dark and a blue, violet, mint or amber accent. The site starts in dark blue and saves preferences locally when storage is available. System mode follows the device setting. The contact form opens a mail draft in the visitor’s email client.
 
 ## Design references
 
 The portrait layout and project grid draw on [Shadcn Studio’s hero](https://21st.dev/@clevision/components/shadcn-studio-hero-section-44) and [Ravi Katiyar’s project card](https://21st.dev/@ravikatiyar162/components/project-card) on 21st.dev. The badge uses CSS and pointer events. Inter, Space Grotesk and JetBrains Mono are served locally through Fontsource.
+
+The three appearance modes draw on [Kibo UI’s theme switcher](https://21st.dev/@haydenbleasel/components/theme-switcher), implemented here with native radio controls and CSS.

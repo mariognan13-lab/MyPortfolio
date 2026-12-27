@@ -1,8 +1,9 @@
 import { ArrowUpRight, Award, ChevronDown, GraduationCap } from 'lucide-react';
 import { codingProfiles, credentials, education, skills } from '../data';
-import KnowledgeMap from './KnowledgeMap';
+import KnowledgeMap, { type TopicSelection } from './KnowledgeMap';
+import { skillTopics } from '../knowledge';
 
-export default function Background() {
+export default function Background({ selected, onSelect }: TopicSelection) {
   return (
     <>
       <section id="skills" className="wrap block-section">
@@ -11,12 +12,19 @@ export default function Background() {
           {skills.map(group => (
             <div key={group.title}>
               <h3>{group.title}</h3>
-              <ul className="tags">{group.items.map(item => <li key={item}>{item}</li>)}</ul>
+              <ul className="tags">
+                {group.items.map(item => (
+                  <li key={item}>
+                    <a href="#skills-map" aria-label={item + ' on the skills map'}
+                      onClick={() => onSelect(skillTopics[item])}>{item}</a>
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>
-        <KnowledgeMap />
-        <div className="profiles">
+        <KnowledgeMap selected={selected} onSelect={onSelect} />
+        <div className="profiles" id="coding-profiles">
           <h3>Competitive programming</h3>
           <p>I practice data structures and algorithms in C++ and earned five stars in problem solving on HackerRank.</p>
           <div className="actions">

@@ -5,9 +5,11 @@ import Hero from './components/Hero';
 import ProjectShowcase from './components/ProjectShowcase';
 import Background from './components/Background';
 import Contact from './components/Contact';
+import type { TopicId } from './knowledge';
 
 export default function App() {
   const [searchOpen, setSearchOpen] = useState(false);
+  const [topic, setTopic] = useState<TopicId>('cs');
 
   useEffect(() => {
     const openSearch = (event: KeyboardEvent) => {
@@ -26,11 +28,11 @@ export default function App() {
     <>
       <a className="skip" href="#projects">Skip to projects</a>
       <Navbar openSearch={() => setSearchOpen(true)} />
-      {searchOpen && <CommandPalette onClose={() => setSearchOpen(false)} />}
+      {searchOpen && <CommandPalette onSelect={setTopic} onClose={() => setSearchOpen(false)} />}
       <main>
         <Hero />
-        <ProjectShowcase />
-        <Background />
+        <ProjectShowcase onSelect={setTopic} />
+        <Background selected={topic} onSelect={setTopic} />
         <Contact />
       </main>
     </>

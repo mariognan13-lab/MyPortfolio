@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en" data-theme="dark" data-accent="blue">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,7 +8,11 @@
     <link rel="icon" href="/mark.svg" type="image/svg+xml" />
     <script>
       try {
-        document.documentElement.classList.toggle('dark', localStorage.getItem('theme') !== 'light');
+        const { dataset } = document.documentElement;
+        const theme = localStorage.getItem('theme');
+        const accent = localStorage.getItem('accent');
+        if (['light', 'system'].includes(theme)) dataset.theme = theme;
+        if (['violet', 'mint', 'amber'].includes(accent)) dataset.accent = accent;
       } catch {}
     </script>
   </head>
