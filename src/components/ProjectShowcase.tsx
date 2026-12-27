@@ -22,18 +22,18 @@ export default function ProjectShowcase({ onSelect }: { onSelect: (id: TopicId) 
   }
 
   return (
-    <section id="projects" className="wrap block-section">
-      <div className="section-heading">
-        <h2>Selected projects<span>.</span></h2>
+    <section id="projects" className="wrap block-section" aria-labelledby="projects-title">
+      <div className="section-heading" data-reveal>
+        <h2 id="projects-title"><small aria-hidden="true">02</small>Selected projects<span>.</span></h2>
         <a href={profile.github + '?tab=repositories'} target="_blank" rel="noreferrer" className="link">
           All repositories <ArrowUpRight />
         </a>
       </div>
-      <div className="grid gap-6 md:grid-cols-3">
+      <div className="project-list">
         {projects.map(project => (
-          <article className="project" id={project.id} key={project.id} tabIndex={-1}>
+          <article className="project" id={project.id} key={project.id} data-reveal tabIndex={-1}>
             <div className="project-art">
-              <img width="960" height="540" alt="" src={'/projects/' + project.id + '.webp'} />
+              <img width="960" height="540" alt="" fetchPriority="low" src={'/projects/' + project.id + '.webp'} />
             </div>
             <div className="project-body">
               <small>{project.category}</small>

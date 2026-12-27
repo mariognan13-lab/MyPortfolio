@@ -1,23 +1,31 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Download, Menu, Search, X } from 'lucide-react';
 import { sections } from '../data';
 import Appearance from './Appearance';
 
 export default function Navbar({ openSearch }: { openSearch: () => void }) {
-  const [active, setActive] = useState('about');
+  const [active, setActive] = useState('');
   const [menu, setMenu] = useState(false);
+  const progress = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const targets = sections.map(([id]) => document.getElementById(id)!);
     const update = () => {
-      const atEnd = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      const range = document.documentElement.scrollHeight - innerHeight;
+      const atEnd = window.scrollY >= range - 2;
       const current = targets.filter(el => el.getBoundingClientRect().top <= 125).pop();
-      setActive(atEnd ? 'contact' : current?.id ?? 'about');
+      setActive(atEnd ? 'contact' : current?.id ?? '');
+      if (progress.current) {
+        progress.current.style.transform = 'scaleX(' + Math.min(1, Math.max(0, scrollY / (range || 1))) + ')';
+      }
     };
+    const observer = new ResizeObserver(update);
+    observer.observe(document.body);
     update();
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
     return () => {
+      observer.disconnect();
       window.removeEventListener('scroll', update);
       window.removeEventListener('resize', update);
     };
@@ -32,8 +40,9 @@ export default function Navbar({ openSearch }: { openSearch: () => void }) {
         }
       }}>
       <div className="wrap header-row">
-        <a className="brand" href="#about" aria-label="MS. Mario Seelam home" onClick={() => setMenu(false)}>
-          MS<span>.</span>
+        <a className="brand" href="#hero" aria-label="Mario Seelam home" onClick={() => setMenu(false)}>
+          <img src="/mark.svg" alt="" width="36" height="36" />
+          <span>Mario Seelam</span>
         </a>
         <nav id="navigation" className={menu ? 'expanded' : ''} aria-label="Main">
           {sections.map(([id, label]) => (
@@ -57,6 +66,7 @@ export default function Navbar({ openSearch }: { openSearch: () => void }) {
           </button>
         </div>
       </div>
+      <div className="reading-progress" ref={progress} aria-hidden="true" />
     </header>
   );
 }

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Monitor, Moon, Palette, Sun } from 'lucide-react';
+import { Check, Monitor, Moon, Sun } from 'lucide-react';
 
 const modes = { system: Monitor, light: Sun, dark: Moon };
 const accents = ['blue', 'violet', 'mint', 'amber'];
@@ -21,7 +21,7 @@ export default function Appearance({ onOpen }: { onOpen: () => void }) {
   return (
     <>
       <button className="icon appearance-toggle" popoverTarget="appearance" onClick={onOpen}
-        aria-label="Appearance" title="Appearance"><Palette /></button>
+        aria-label="Appearance" title="Appearance"><Sun /><Moon /></button>
       <div id="appearance" popover="auto">
         <fieldset>
           <legend>Theme</legend>

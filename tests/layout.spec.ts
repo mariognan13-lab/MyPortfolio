@@ -1,0 +1,94 @@
+import { expect, test } from '@playwright/test';
+
+test('motion can be paused, resumed and disabled by the device', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const satellite = page.locator('.satellite');
+  await expect(satellite).toHaveCSS('animation-name', 'float');
+  await page.getByRole('button', { name: 'Pause motion' }).click();
+  await expect(satellite).toHaveCSS('animation-play-state', 'paused');
+  await page.getByRole('button', { name: 'Play motion' }).click();
+  await expect(satellite).toHaveCSS('animation-play-state', 'running');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(satellite).toHaveCSS('animation-name', 'none');
+  await expect(page.getByRole('button', { name: 'Pause motion' })).toBeHidden();
+  await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
+  await expect(page.locator('h1')).toBeInViewport();
+});
+
+test('mobile menu supports Escape, section navigation and returning home', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto('/');
+  const toggle = page.locator('#menu-toggle');
+  const nav = page.getByRole('navigation', { name: 'Main' });
+  await toggle.click();
+  await expect(nav.getByRole('link', { name: 'About' })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(toggle).toBeFocused();
+  await expect(nav).toBeHidden();
+  await toggle.click();
+  await nav.getByRole('link', { name: 'Projects' }).click();
+  await expect(page.locator('#projects-title')).toBeInViewport();
+  await expect(nav).toBeHidden();
+  await page.getByRole('link', { name: 'Mario Seelam home' }).click();
+  await expect(page.locator('h1')).toBeInViewport();
+  await page.getByRole('link', { name: 'Get in touch' }).click();
+  await expect(page.locator('#contact-heading')).toBeInViewport();
+  await page.getByRole('link', { name: 'Back to top' }).click();
+  await expect(page.locator('h1')).toBeInViewport();
+});
+
+test('certification filters respect links from search, the skills map and bookmarks', async ({ page }) => {
+  await page.goto('/#research');
+  const python = page.getByRole('group', { name: 'Filter certifications by topic' })
+    .getByRole('button', { name: 'Python' });
+  const aws = page.locator('#aws-architecture');
+  await python.click();
+  await expect(python).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.credentials details:visible')).toHaveCount(3);
+  await expect(aws).toBeHidden();
+  await page.keyboard.press('Control+k');
+  await page.getByRole('searchbox').fill('Cloud Architecting');
+  await page.keyboard.press('Enter');
+  await expect(aws).toBeFocused();
+  await expect(aws).toBeInViewport();
+  await expect(aws.getByRole('link')).toBeVisible();
+  await python.click();
+  await page.locator('.map').getByRole('button', { name: 'Cloud & Linux' }).click();
+  await page.locator('.evidence').getByRole('link', { name: 'Cloud Architecting' }).click();
+  await expect(aws.getByRole('link')).toBeVisible();
+  await expect(aws).toBeInViewport();
+  await page.goto('/#python-1');
+  await page.reload();
+  await expect(page.locator('#python-1')).toHaveJSProperty('open', true);
+  await expect(page.locator('#python-1')).toBeInViewport();
+});
+
+test('resume downloads as a PDF and project artwork loads', async ({ page }) => {
+  await page.goto('/#projects');
+  const images = page.locator('.project-art img');
+  await expect(images.first()).toBeVisible();
+  for (const image of await images.all()) {
+    await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  }
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('banner').getByRole('link', { name: 'Resume' }).click(),
+  ]);
+  expect(download.suggestedFilename()).toBe('Mario-Seelam-Resume.pdf');
+  expect(await download.failure()).toBeNull();
+  const file = await page.request.get('/resume.pdf');
+  expect(file.headers()['content-type']).toContain('application/pdf');
+  expect((await file.body()).subarray(0, 5).toString()).toBe('%PDF-');
+});
+
+test('portfolio fits narrow phones, tablets and desktops without horizontal scrolling', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1024, 720], [1440, 900]]) {
+    await page.setViewportSize({ width, height });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await expect(page.locator('h1')).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole('link', { name: 'View projects' })).toBeInViewport({ ratio: 1 });
+  }
+});

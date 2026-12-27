@@ -6,7 +6,7 @@ import Dialog from './Dialog';
 
 const entries: { id: string; title: string; group: string; keywords: string; topic?: TopicId }[] = [
   ...projects.map(p => ({ ...p, group: 'Projects', keywords: p.stack.join(' ') })),
-  ...credentials.map(c => ({ ...c, group: c.issuer, keywords: c.summary })),
+  ...credentials.map(c => ({ ...c, group: c.issuer, keywords: c.topic + ' ' + c.summary })),
   ...sections.map(([id, title]) => ({ id, title, group: 'Sections', keywords: '' })),
   ...topicIds.map(topic => ({
     id: 'skills-map', title: topics[topic].label, group: 'Skills map', topic,

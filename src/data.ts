@@ -90,46 +90,46 @@ const badge = (id: string) => 'https://www.credly.com/badges/' + id + '/public_u
 
 export const credentials = [
   {
-    id: 'aws-architecture', title: 'Cloud Architecting', issuer: 'AWS Academy',
+    id: 'aws-architecture', topic: 'Cloud & Linux', title: 'Cloud Architecting', issuer: 'AWS Academy',
     summary: 'Designing resilient AWS workloads with VPCs, access controls and multiple availability zones.',
     url: badge('766083af-e63e-4ac9-857b-73d8bbff9ae1'),
   },
   {
-    id: 'aws-foundations', title: 'Cloud Foundations', issuer: 'AWS Academy',
+    id: 'aws-foundations', topic: 'Cloud & Linux', title: 'Cloud Foundations', issuer: 'AWS Academy',
     summary: 'Compute, storage, networking, pricing and the shared responsibility model.',
     url: badge('599fb937-d57d-41b1-b33b-639b95aa714a'),
   },
   {
-    id: 'linux', title: 'Red Hat System Administration I', issuer: 'Red Hat Academy',
+    id: 'linux', topic: 'Cloud & Linux', title: 'Red Hat System Administration I', issuer: 'Red Hat Academy',
     summary: 'Managing users, permissions, software and services on Red Hat Enterprise Linux 8 (RH124).',
     url: badge('8a244b4c-67a8-43a0-9b23-e9224f71478e'),
   },
   {
-    id: 'cloud-internship', title: 'Cloud Virtual Internship', issuer: 'EduSkills Foundation',
+    id: 'cloud-internship', topic: 'Cloud & Linux', title: 'Cloud Virtual Internship', issuer: 'EduSkills Foundation',
     summary: 'Guided exercises in virtualization, cloud service models and deployment.',
     url: 'https://certificate.eduskillsfoundation.org/verify/493dbf6d1219f2f15641/493dbf6d1219f2f15641',
   },
   {
-    id: 'python-1', title: 'Python Essentials 1', issuer: 'Cisco Networking Academy',
+    id: 'python-1', topic: 'Python', title: 'Python Essentials 1', issuer: 'Cisco Networking Academy',
     summary: 'Control flow, functions, data collections and error handling in Python.',
     url: badge('57ed4973-b3d8-4146-9f0a-0e64b34975a5'),
   },
   {
-    id: 'python-2', title: 'Python Essentials 2', issuer: 'Cisco Networking Academy',
+    id: 'python-2', topic: 'Python', title: 'Python Essentials 2', issuer: 'Cisco Networking Academy',
     summary: 'Object-oriented programming, modules, packages, exceptions and file handling.',
     url: badge('1d393276-fb8c-4104-a346-28076c8a46d2'),
   },
   {
-    id: 'responsive', title: 'Responsive Web Design', issuer: 'freeCodeCamp',
+    id: 'responsive', topic: 'Web development', title: 'Responsive Web Design', issuer: 'freeCodeCamp',
     summary: 'Building accessible layouts with semantic HTML, CSS Grid, Flexbox and media queries.',
     url: 'https://www.freecodecamp.org/certification/mario-01/responsive-web-design',
   },
   {
-    id: 'machine-learning', title: 'Machine Learning Foundation', issuer: 'Infosys Springboard',
+    id: 'machine-learning', topic: 'Machine learning', title: 'Machine Learning Foundation', issuer: 'Infosys Springboard',
     summary: 'Data preparation, supervised and unsupervised learning, and model evaluation.',
   },
   {
-    id: 'python-foundation', title: 'Python Foundation', issuer: 'Infosys Springboard',
+    id: 'python-foundation', topic: 'Python', title: 'Python Foundation', issuer: 'Infosys Springboard',
     summary: 'Breaking problems into functions, debugging programs and processing data.',
   },
 ];
