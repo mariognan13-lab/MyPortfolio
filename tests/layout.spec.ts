@@ -1,5 +1,49 @@
 import { expect, test } from '@playwright/test';
 
+test('ASCII fire draws blue flames and sparks, and honors motion controls', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const fire = page.locator('.ascii-fire');
+  await expect(fire).toHaveAttribute('aria-hidden', 'true');
+  await expect(fire).toHaveCSS('pointer-events', 'none');
+
+  // Inspect the canvas independently of the moving illustrations above it.
+  const colors = () => fire.evaluate((canvas: HTMLCanvasElement) => {
+    const { data } = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height);
+    let blue = 0;
+    let gold = 0;
+    for (let i = 0; i < data.length; i += 4) {
+      if (data[i + 3] < 40) continue;
+      if (data[i + 2] > data[i] + 100) blue++;
+      if (data[i] > data[i + 2] + 60) gold++;
+    }
+    return blue > 100 && gold > 0;
+  });
+  await expect.poll(colors).toBe(true);
+
+  const frame = () => fire.evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL());
+  const still = async () => {
+    const first = await frame();
+    await page.evaluate(() => new Promise<void>(resolve => {
+      let frames = 6;
+      const tick = () => --frames ? requestAnimationFrame(tick) : resolve();
+      requestAnimationFrame(tick);
+    }));
+    expect(await frame() === first).toBe(true);
+    return first;
+  };
+  const reduced = await still();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect.poll(async () => await frame() !== reduced).toBe(true);
+  await page.getByRole('button', { name: 'Pause motion' }).click();
+  const paused = await still();
+  await page.getByRole('button', { name: 'Play motion' }).click();
+  await expect.poll(async () => await frame() !== paused).toBe(true);
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await expect(fire).toHaveJSProperty('width', 1280);
+  await expect.poll(colors).toBe(true);
+});
+
 test('motion can be paused, resumed and disabled by the device', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');

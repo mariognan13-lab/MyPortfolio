@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Pause, Play } from 'lucide-react';
 import { profile } from '../data';
+import AsciiFire from './AsciiFire';
 import Sketches from './Sketches';
 import './Hero.css';
 
@@ -43,6 +44,7 @@ export default function Hero() {
 
   return (
     <section id="hero" className="hero" data-paused={paused} aria-labelledby="name">
+      <AsciiFire paused={paused} />
       <HeroArt paused={paused} />
       <div className="intro">
         <div className="status"><i />Available for work</div>

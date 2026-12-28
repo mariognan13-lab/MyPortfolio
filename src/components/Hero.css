@@ -9,15 +9,17 @@
   border-bottom: 1px solid var(--line);
   background:
     radial-gradient(ellipse 48% 62% at 52% 41%, color-mix(in srgb, var(--accent) 6%, transparent), transparent),
-    radial-gradient(ellipse 35% 55% at 9% 96%, color-mix(in srgb, var(--red) 4%, transparent), transparent);
+    linear-gradient(transparent 65%, light-dark(#e5f2ff, #00132e));
 }
-.hero::before {
+.ascii-fire {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   z-index: -2;
-  content: '';
-  background: radial-gradient(var(--dots) .9px, transparent 1.2px) center / 24px 24px;
-  mask-image: radial-gradient(ellipse 40% 54% at center, rgb(0 0 0 / .2), black);
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse 53% 49% at 50% 46%, transparent 35%, #0001 60%,
+    light-dark(#0004, #000b) 90%, light-dark(#0007, #000e));
 }
 .intro { max-width: 96%; text-align: center; }
 .status {
@@ -101,6 +103,22 @@ h1 {
   color: var(--muted);
 }
 .socials { display: flex; align-items: center; gap: 7px; margin-left: -8px; }
+.socials, .explore, .motion-control {
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  color: var(--ink);
+}
+.socials::before, .explore::before, .motion-control::before {
+  content: '';
+  position: absolute;
+  inset: -8px -18px;
+  z-index: -1;
+  background: var(--bg);
+  border-radius: 30px;
+  filter: blur(10px);
+  pointer-events: none;
+}
 .socials a, .explore, .motion-control {
   display: inline-flex;
   justify-content: center;
@@ -135,6 +153,13 @@ h1 {
   transform: translate(calc(var(--dx) * var(--depth)), calc(var(--dy) * var(--depth)));
   transition: transform .65s cubic-bezier(.21, .61, .36, 1);
   opacity: .84;
+}
+.sketch::before {
+  content: '';
+  position: absolute;
+  inset: -25%;
+  background: radial-gradient(ellipse closest-side, var(--bg) 25%, transparent);
+  z-index: -1;
 }
 .upper-left { --depth: .7; left: 6.5%; top: 9%; color: var(--yellow); }
 .upper-right { --depth: -1; right: 4.5%; top: 7%; width: clamp(128px, 14.4vw, 260px); color: var(--hero-ink); }
@@ -178,6 +203,10 @@ h1 {
   .spark { display: none; }
 }
 @media (max-width: 767px) {
+  .ascii-fire {
+    mask-image: radial-gradient(ellipse 64% 50% at 50% 47%, transparent 45%, #0001 67%,
+      light-dark(#0004, #000c) 95%);
+  }
   .hero { padding: 128px 0 186px; }
   .status { font-size: .73rem; }
   h1 { font-size: 13.75vw; margin: 22px 0 28px; }
