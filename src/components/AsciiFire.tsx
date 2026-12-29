@@ -5,7 +5,7 @@ const preset = { fps: 46, intensity: 8, wind: 3, decay: 1, turbulence: 8, fuelRo
 const glyphs = ' .:-=+*#%@';
 const palettes = {
   dark: ['', '#13339b', '#1543d7', '#0057ff', '#007eff', '#00aaff', '#00cdff', '#12e1ff', '#48ecff', '#94fcff'],
-  light: ['', '#a41e16', '#c62820', '#de3020', '#ef4a19', '#fa641b', '#ff831f', '#ffa438', '#ffc068', '#ffdf9a'],
+  light: ['', '#ff8500', '#ff7600', '#ff6500', '#ff5100', '#ff3b0a', '#ff2912', '#ff2018', '#f91b18', '#f5151b'],
 };
 
 // Interpolate between random samples so neighboring cells rise in plumes.
@@ -91,9 +91,9 @@ export default function AsciiFire({ theme }: { theme: 'light' | 'dark' }) {
       ink.textAlign = 'center';
       ink.textBaseline = 'middle';
       [...glyphs, '*', "'"].forEach((glyph, i) => {
-        ink.fillStyle = palette[i] || (theme === 'light' ? '#ffe491' : '#94fcff');
+        ink.fillStyle = palette[i] || (theme === 'light' ? '#ff7200' : '#94fcff');
         if (i >= glyphs.length) {
-          ink.shadowColor = theme === 'light' ? '#ff7926' : '#00aaff';
+          ink.shadowColor = theme === 'light' ? '#ff5100' : '#00aaff';
           ink.shadowBlur = 3 * scale;
         }
         ink.fillText(glyph, (i + .5) * cellWidth, cellHeight / 2);

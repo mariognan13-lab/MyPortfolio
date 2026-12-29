@@ -44,9 +44,9 @@ main { isolation: isolate; }
   height: calc(100% - var(--header));
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(transparent 65%, light-dark(#ffe5d5, #00132e));
+  background: linear-gradient(transparent 65%, light-dark(#ff3b181a, #00132e));
   mask-image: radial-gradient(ellipse 53% 49% at 50% 46%, transparent 35%, #0001 60%,
-    light-dark(#0004, #000b) 90%, light-dark(#0007, #000e));
+    light-dark(#000c, #000b) 90%, light-dark(#000f, #000e));
 }
 ::selection { background: var(--accent); color: var(--on-button); }
 a, button, summary { cursor: pointer; }
@@ -437,7 +437,7 @@ dialog p, dialog .actions { margin-top: 16px; }
 @media (max-width: 767px) {
   .ascii-fire {
     mask-image: radial-gradient(ellipse 64% 50% at 50% 47%, transparent 45%, #0001 67%,
-      light-dark(#0004, #000c) 95%);
+      light-dark(#000c, #000c) 95%);
   }
   .block-section { width: min(89%, 560px); --section-space: 58px; }
   .about { display: flex; flex-direction: column; gap: 36px; }
