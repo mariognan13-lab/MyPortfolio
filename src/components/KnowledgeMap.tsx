@@ -153,7 +153,7 @@ function MapView({ selected, onSelect, onExpand, onNavigate }: TopicSelection & 
           </div>
           <div className="evidence">
             {topic.evidence.map(id => id === 'source' ? (
-              <a key={id} className="link" href={profile.github + '/MyPortfolio'} target="_blank"
+              <a key={id} className="link" href={profile.repository} target="_blank"
                 rel="noreferrer">{evidenceTitles[id]} <ArrowUpRight /></a>
             ) : (
               <a key={id} className="link" href={'#' + id} onClick={() => {

@@ -18,7 +18,11 @@ The development server runs at http://localhost:3000. No API keys are required.
 - `npm run preview` serves the production build locally.
 - `npm test` runs Chromium interaction and accessibility checks. Install the browser once with `npx playwright install chromium`. The suite starts and stops its own Vite server on port 3178.
 
-Netlify uses the build and publishing settings in `netlify.toml`.
+The GitHub repository is named `mariognan13-lab.github.io` and publishes at https://mariognan13-lab.github.io/. Vite uses `/` as its base because this repository is served at the domain root.
+
+In the renamed repository, open **Settings → Pages** and choose **GitHub Actions** as the build and deployment source. The [Pages workflow](.github/workflows/pages.yml) installs dependencies with Node.js 22, checks TypeScript, builds the site, and publishes `dist/` on pushes to `main`. It can also be started manually from the Actions tab.
+
+The résumé, project artwork, local fonts and hash navigation work with this root URL. The contact form opens the visitor’s email app and does not require a server. Netlify remains supported by `netlify.toml`.
 
 ## Selected work
 

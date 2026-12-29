@@ -5,6 +5,8 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    // The username.github.io repository is served at the domain root.
+    base: '/',
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {

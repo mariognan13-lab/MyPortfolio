@@ -39,7 +39,7 @@ export default function Contact() {
         </form>
       </div>
       <footer>
-        <a className="link" href={profile.github + '/MyPortfolio'} target="_blank" rel="noreferrer">
+        <a className="link" href={profile.repository} target="_blank" rel="noreferrer">
           Portfolio source <ArrowUpRight />
         </a>
         <a className="link" href="#hero">Back to top <ArrowUp /></a>
