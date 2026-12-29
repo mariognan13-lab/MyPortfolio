@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test('certification search preserves the selected skills topic across categories', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
-  await page.goto('/#skills-map');
+  await page.goto('./#skills-map');
   const map = page.locator('#skills-map');
   await map.getByRole('button', { name: 'Java', exact: true }).click();
 
@@ -35,7 +35,7 @@ test('certification search preserves the selected skills topic across categories
 });
 
 test('search recovers from no results and restores keyboard focus when dismissed', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   const trigger = page.getByRole('button', { name: 'Search portfolio' });
   await trigger.click();
   const dialog = page.getByRole('dialog', { name: 'Search portfolio' });
@@ -79,7 +79,7 @@ test('search recovers from no results and restores keyboard focus when dismissed
 });
 
 test('project navigation wraps in both directions and supports keyboard navigation', async ({ page }) => {
-  await page.goto('/#projects');
+  await page.goto('./#projects');
   const trigger = page.getByRole('button', { name: 'View details for Traffic IQ' });
   await trigger.click();
   const dialog = page.getByRole('dialog');
@@ -118,7 +118,7 @@ test('project navigation wraps in both directions and supports keyboard navigati
 });
 
 test('skills map enforces zoom limits and shares topic selection with the expanded map', async ({ page }) => {
-  await page.goto('/#skills-map');
+  await page.goto('./#skills-map');
   const map = page.locator('#skills-map');
   const zoomIn = map.getByRole('button', { name: 'Zoom in', exact: true });
   const zoomOut = map.getByRole('button', { name: 'Zoom out', exact: true });

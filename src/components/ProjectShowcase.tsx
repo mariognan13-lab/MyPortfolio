@@ -33,7 +33,7 @@ export default function ProjectShowcase({ onSelect }: { onSelect: (id: TopicId) 
         {projects.map(project => (
           <article className="project" id={project.id} key={project.id} data-reveal tabIndex={-1}>
             <div className="project-art">
-              <img width="960" height="540" alt="" fetchPriority="low" src={'/projects/' + project.id + '.webp'} />
+              <img width="960" height="540" alt="" fetchPriority="low" src={import.meta.env.BASE_URL + 'projects/' + project.id + '.webp'} />
             </div>
             <div className="project-body">
               <small>{project.category}</small>
@@ -62,7 +62,7 @@ export default function ProjectShowcase({ onSelect }: { onSelect: (id: TopicId) 
         <Dialog title={selected.title} className="project-dialog" onClose={() => setSelected(null)}>
           <div className="project-content" key={selected.id} tabIndex={0} role="region"
             aria-label={selected.title + ' details'}>
-            <img className="detail-art" alt="" src={'/projects/' + selected.id + '.webp'} />
+            <img className="detail-art" alt="" src={import.meta.env.BASE_URL + 'projects/' + selected.id + '.webp'} />
             {selected.details.map(detail => <p key={detail}>{detail}</p>)}
             <div className="actions">
               <Source project={selected} />

@@ -45,7 +45,7 @@ export default function Navbar({ openSearch, theme, onToggleTheme }: {
       }}>
       <div className="wrap header-row">
         <a className="brand" href="#hero" aria-label="Mario Seelam home" onClick={() => setMenu(false)}>
-          <img src="/mark.svg" alt="" width="36" height="36" />
+          <img src={import.meta.env.BASE_URL + 'mark.svg'} alt="" width="36" height="36" />
           <span>Mario Seelam</span>
         </a>
         <nav id="navigation" className={menu ? 'expanded' : ''} aria-label="Main">
@@ -58,7 +58,7 @@ export default function Navbar({ openSearch, theme, onToggleTheme }: {
           <button className="icon" aria-label="Search portfolio" title="Search (Ctrl or ⌘ + K)"
             onClick={() => { setMenu(false); openSearch(); }}><Search /></button>
           <Appearance theme={theme} onToggle={() => { setMenu(false); onToggleTheme(); }} />
-          <a className="btn resume" href="/resume.pdf" download="Mario-Seelam-Resume.pdf">
+          <a className="btn resume" href={import.meta.env.BASE_URL + 'resume.pdf'} download="Mario-Seelam-Resume.pdf">
             Resume <Download />
           </a>
           <button id="menu-toggle" className="icon" aria-label={menu ? 'Close menu' : 'Open menu'}

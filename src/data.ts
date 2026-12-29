@@ -1,7 +1,7 @@
 export const profile = {
   name: 'Mario Seelam',
   github: 'https://github.com/mariognan13-lab',
-  repository: 'https://github.com/mariognan13-lab/mariognan13-lab.github.io',
+  repository: 'https://github.com/mariognan13-lab/MyPortfolio',
   linkedin: 'https://www.linkedin.com/in/mario-gnan-seelam-959412385',
   email: 'mariognan13@gmail.com',
   phone: '+91 99637 85475',

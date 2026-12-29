@@ -21,7 +21,7 @@ export default function About() {
             ))}
           </div>
         </div>
-        <a className="btn" href="/resume.pdf" download="Mario-Seelam-Resume.pdf">Download resume <Download /></a>
+        <a className="btn" href={import.meta.env.BASE_URL + 'resume.pdf'} download="Mario-Seelam-Resume.pdf">Download resume <Download /></a>
       </div>
     </section>
   );

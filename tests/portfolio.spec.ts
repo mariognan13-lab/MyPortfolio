@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 
 test('light and dark themes persist with fixed accents independently of the device theme', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
-  await page.goto('/');
+  await page.goto('./');
   const toggle = page.getByRole('switch', { name: 'Dark mode', exact: true });
   const action = page.getByRole('link', { name: 'View projects' });
   await expect(toggle).toBeChecked();
@@ -41,7 +41,7 @@ test('legacy system and accent preferences fall back to the fixed theme palettes
     localStorage.setItem('accent', 'violet');
   });
   await page.emulateMedia({ colorScheme: 'light' });
-  await page.goto('/');
+  await page.goto('./');
   const toggle = page.getByRole('switch', { name: 'Dark mode', exact: true });
   await expect(toggle).toBeChecked();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
@@ -62,7 +62,7 @@ test('the theme toggle works when local storage is blocked', async ({ page }) =>
   });
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
-  await page.goto('/');
+  await page.goto('./');
   const toggle = page.getByRole('switch', { name: 'Dark mode', exact: true });
   await expect(toggle).toBeChecked();
   await toggle.click();
@@ -74,7 +74,7 @@ test('the theme toggle works when local storage is blocked', async ({ page }) =>
 
 test('project dialogs stay navigable and restore focus', async ({ page }) => {
   await page.setViewportSize({ width: 380, height: 650 });
-  await page.goto('/#projects');
+  await page.goto('./#projects');
   const trigger = page.getByRole('button', { name: 'View details for Traffic IQ' });
   await trigger.click();
   await expect(page.getByRole('dialog').getByRole('heading', { name: 'Traffic IQ' })).toBeVisible();
@@ -88,7 +88,7 @@ test('project dialogs stay navigable and restore focus', async ({ page }) => {
 
 test('skills map supports search, connections and keyboard navigation', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
-  await page.goto('/');
+  await page.goto('./');
   await page.getByRole('button', { name: 'Search portfolio' }).click();
   await page.getByRole('searchbox').fill('Python');
   await expect(page.getByRole('link', { name: 'Python Skills map' })).toBeVisible();
@@ -109,7 +109,7 @@ test('skills map supports search, connections and keyboard navigation', async ({
 });
 
 test('technology links, zoom and related credentials work together', async ({ page }) => {
-  await page.goto('/#projects');
+  await page.goto('./#projects');
   await page.getByRole('link', { name: 'Mapbox on the skills map' }).click();
   await expect(page.locator('.topic-title')).toHaveText('Computer Networks');
   await page.getByRole('button', { name: 'Zoom in' }).click();
@@ -125,7 +125,7 @@ test('technology links, zoom and related credentials work together', async ({ pa
 
 for (const theme of ['dark', 'light']) {
   test(`home and expanded skills map pass accessibility checks in ${theme} mode`, async ({ page }) => {
-    await page.goto('/');
+    await page.goto('./');
     if (theme === 'light') await page.getByRole('switch', { name: 'Dark mode', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Mario Seelam.' })).toBeVisible();
     const home = await new AxeBuilder({ page }).analyze();

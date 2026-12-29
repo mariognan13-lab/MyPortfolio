@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Publish Mario Seelam's renamed MyPortfolio repository with GitHub Pages.">
+  <title>MyPortfolio · GitHub Pages guide</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #172033; background: #f5f7fb; }
+    * { box-sizing: border-box; }
+    body { max-width: 850px; margin: auto; padding: 40px 20px 64px; line-height: 1.7; }
+    header, section { margin-bottom: 24px; padding: 28px; background: #fff; border: 1px solid #d9e0eb; border-radius: 12px; }
+    h1, h2 { line-height: 1.25; }
+    h1 { margin: 8px 0 16px; font-size: clamp(1.8rem, 5vw, 2.6rem); }
+    h2 { margin-top: 0; font-size: 1.3rem; }
+    p:last-child { margin-bottom: 0; }
+    a { color: #194cb6; text-underline-offset: 3px; overflow-wrap: anywhere; }
+    a:focus-visible { outline: 3px solid #194cb6; outline-offset: 4px; }
+    code { font-family: ui-monospace, monospace; font-size: .9em; overflow-wrap: anywhere; }
+    pre { overflow-x: auto; padding: 18px; border-radius: 8px; background: #edf1f8; }
+    pre code { overflow-wrap: normal; }
+    li + li { margin-top: 10px; }
+    .label { margin: 0; color: #526078; font-size: .9rem; }
+    .address { padding: 14px; background: #edf3ff; border-left: 3px solid #194cb6; border-radius: 4px; }
+    footer { color: #526078; font-size: .9rem; }
+    @media (max-width: 480px) { body { padding: 20px 12px; } header, section { padding: 20px; } }
+    @media print { body { max-width: none; background: #fff; } header, section { break-inside: avoid; } pre { white-space: pre-wrap; } }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="label">MyPortfolio / Deployment guide</p>
+    <h1>Host your portfolio on GitHub Pages</h1>
+    <p>Use these steps after renaming the GitHub repository to <strong>MyPortfolio</strong>.</p>
+    <p class="address">Your website address after deployment:<br>
+      <a href="https://mariognan13-lab.github.io/MyPortfolio/">https://mariognan13-lab.github.io/MyPortfolio/</a>
+    </p>
+  </header>
+  <main>
+    <section aria-labelledby="remote">
+      <h2 id="remote">1. Point local Git to the renamed repository</h2>
+      <p>This local checkout has already been updated. To repeat the update in another checkout, open a terminal in the project folder and run:</p>
+      <pre tabindex="0" aria-label="Update and check the Git remote"><code>git remote set-url origin https://github.com/mariognan13-lab/MyPortfolio.git
+git fetch origin
+git remote -v
+git status --short --branch</code></pre>
+      <p>Both origin URLs should end in <code>/MyPortfolio.git</code>. Renaming the GitHub repository does not require renaming your local folder or npm package.</p>
+    </section>
+    <section aria-labelledby="check">
+      <h2 id="check">2. Check the site locally</h2>
+      <p>Use Node.js 22.12 or newer. Install the dependencies, check TypeScript, and build:</p>
+      <pre tabindex="0" aria-label="Build and preview the portfolio"><code>npm ci
+npm run lint
+npm run build
+npm run preview</code></pre>
+      <p>Open <a href="http://localhost:4173/MyPortfolio/">http://localhost:4173/MyPortfolio/</a>. Confirm the logo, project images, theme switch, navigation and résumé download work. Press Ctrl+C in the terminal to stop the preview.</p>
+      <p><code>vite.config.ts</code> uses <code>base: '/MyPortfolio/'</code>. Public asset links use Vite's base URL, so they include this repository path.</p>
+    </section>
+    <section aria-labelledby="enable">
+      <h2 id="enable">3. Enable GitHub Actions for Pages</h2>
+      <ol>
+        <li>Open <a href="https://github.com/mariognan13-lab/MyPortfolio">your MyPortfolio repository</a>.</li>
+        <li>Open <a href="https://github.com/mariognan13-lab/MyPortfolio/settings/pages">Settings → Pages</a>.</li>
+        <li>Under <strong>Build and deployment</strong>, set <strong>Source</strong> to <strong>GitHub Actions</strong>.</li>
+        <li>For the free GitHub plan, make sure the repository is public. Private repository Pages hosting requires a plan that supports it.</li>
+      </ol>
+      <p>The repository already includes <code>.github/workflows/pages.yml</code>. This workflow builds the React app and uploads <code>dist/</code>; no separate publishing branch is needed.</p>
+    </section>
+    <section aria-labelledby="publish">
+      <h2 id="publish">4. Push the configuration and deploy</h2>
+      <p>Review the changes, then commit and push them from the project folder:</p>
+      <pre tabindex="0" aria-label="Commit and push deployment changes"><code>git diff
+git status --short
+git add .
+git commit -m "Configure MyPortfolio for GitHub Pages"
+git push origin main</code></pre>
+      <p>In the repository's <a href="https://github.com/mariognan13-lab/MyPortfolio/actions">Actions tab</a>, open <strong>Deploy to GitHub Pages</strong>. Wait for both <strong>build</strong> and <strong>deploy</strong> to succeed, then open the website address above.</p>
+      <p>If these changes are already committed and pushed, choose <strong>Run workflow → main → Run workflow</strong> to deploy manually. Future pushes to <code>main</code> deploy automatically.</p>
+    </section>
+    <section aria-labelledby="help">
+      <h2 id="help">If something does not load</h2>
+      <ul>
+        <li><strong>404 page:</strong> use the full address ending in <code>/MyPortfolio/</code>, check the Pages source, and confirm the latest deployment succeeded.</li>
+        <li><strong>Blank page or missing images:</strong> check the exact capitalization of <code>MyPortfolio</code> and rebuild. Avoid root-only asset paths such as <code>/resume.pdf</code>; use <code>import.meta.env.BASE_URL + 'resume.pdf'</code> in React.</li>
+        <li><strong>Workflow failure:</strong> open the failed step in Actions. Check that GitHub Actions is enabled and Pages uses <strong>GitHub Actions</strong> as its source.</li>
+        <li><strong>Old site still appears:</strong> confirm the latest commit is deployed, then hard-refresh the browser.</li>
+        <li><strong>Another rename:</strong> update the local remote, the default Vite base, repository links, browser test base URL and this guide. The Pages workflow reads the deployment base path from GitHub automatically.</li>
+      </ul>
+    </section>
+  </main>
+  <footer>This guide opens directly in a browser. It stays in the repository's docs folder and is not included in the published portfolio.</footer>
+</body>
+</html>

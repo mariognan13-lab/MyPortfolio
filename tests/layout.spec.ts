@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('ASCII fire changes between blue and red-orange palettes and respects reduced motion', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
+  await page.goto('./');
   const fire = page.locator('.ascii-fire');
   await expect(fire).toHaveAttribute('aria-hidden', 'true');
   await expect(fire).toHaveCSS('pointer-events', 'none');
@@ -57,7 +57,7 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
     test(`ASCII fire stays visible and animates across sections at ${width}px in ${theme} mode`, async ({ page }) => {
       await page.setViewportSize({ width, height });
       await page.emulateMedia({ reducedMotion: 'no-preference' });
-      await page.goto('/#about');
+      await page.goto('./#about');
       if (theme === 'light') await page.getByRole('switch', { name: 'Dark mode', exact: true }).click();
       const fire = page.locator('.ascii-fire');
       await expect(fire).toHaveCount(1);
@@ -82,7 +82,7 @@ for (const [width, height] of [[390, 844], [1440, 900]]) {
 
 test('background motion runs by default and follows the reduced-motion preference', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
-  await page.goto('/');
+  await page.goto('./');
   const satellite = page.locator('.satellite');
   await expect(satellite).toHaveCSS('animation-name', 'float');
   await expect(satellite).toHaveCSS('animation-play-state', 'running');
@@ -98,7 +98,7 @@ test('background motion runs by default and follows the reduced-motion preferenc
 
 test('mobile menu supports Escape, section navigation and returning home', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 667 });
-  await page.goto('/');
+  await page.goto('./');
   const toggle = page.locator('#menu-toggle');
   const nav = page.getByRole('navigation', { name: 'Main' });
   await toggle.click();
@@ -119,7 +119,7 @@ test('mobile menu supports Escape, section navigation and returning home', async
 });
 
 test('certification filters respect links from search, the skills map and bookmarks', async ({ page }) => {
-  await page.goto('/#research');
+  await page.goto('./#research');
   const python = page.getByRole('group', { name: 'Filter certifications by topic' })
     .getByRole('button', { name: 'Python' });
   const aws = page.locator('#aws-architecture');
@@ -138,14 +138,14 @@ test('certification filters respect links from search, the skills map and bookma
   await page.locator('.evidence').getByRole('link', { name: 'Cloud Architecting' }).click();
   await expect(aws.getByRole('link')).toBeVisible();
   await expect(aws).toBeInViewport();
-  await page.goto('/#python-1');
+  await page.goto('./#python-1');
   await page.reload();
   await expect(page.locator('#python-1')).toHaveJSProperty('open', true);
   await expect(page.locator('#python-1')).toBeInViewport();
 });
 
 test('resume downloads as a PDF and project artwork loads', async ({ page }) => {
-  await page.goto('/#projects');
+  await page.goto('./#projects');
   const images = page.locator('.project-art img');
   await expect(images.first()).toBeVisible();
   for (const image of await images.all()) {
@@ -157,13 +157,13 @@ test('resume downloads as a PDF and project artwork loads', async ({ page }) => 
   ]);
   expect(download.suggestedFilename()).toBe('Mario-Seelam-Resume.pdf');
   expect(await download.failure()).toBeNull();
-  const file = await page.request.get('/resume.pdf');
+  const file = await page.request.get('./resume.pdf');
   expect(file.headers()['content-type']).toContain('application/pdf');
   expect((await file.body()).subarray(0, 5).toString()).toBe('%PDF-');
 });
 
 test('portfolio fits narrow phones, tablets and desktops without horizontal scrolling', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await page.evaluate(() => document.fonts.ready);
   for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1024, 720], [1440, 900]]) {
     await page.setViewportSize({ width, height });
