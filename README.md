@@ -36,10 +36,10 @@ Edit `src/data.ts` for links, project descriptions, skills, education and creden
 
 Use Ctrl+K or Cmd+K to search projects, credentials and skills. Use the up and down arrows to browse results and Enter to follow a result. Skill tags link to topics in `src/knowledge.ts`. When adding a new tag, include it in `skillTopics` there.
 
-The palette button opens Appearance. Visitors can choose System, Light or Dark and a blue, violet, mint or amber accent. The site starts in dark blue and saves preferences locally when storage is available. System mode follows the device setting. The contact form opens a mail draft in the visitor’s email client.
+The sun/moon button toggles between Light and Dark. Light mode uses a red accent and a red-orange ASCII blaze. Dark mode uses a blue accent and blue ASCII flames. The site starts in dark mode and saves the selected theme locally when storage is available. Background motion runs by default and respects the device’s reduced-motion preference. The contact form opens a mail draft in the visitor’s email client.
 
 ## Design references
 
 The portrait layout and project grid draw on [Shadcn Studio’s hero](https://21st.dev/@clevision/components/shadcn-studio-hero-section-44) and [Ravi Katiyar’s project card](https://21st.dev/@ravikatiyar162/components/project-card) on 21st.dev. The badge uses CSS and pointer events. Inter, Space Grotesk and JetBrains Mono are served locally through Fontsource.
 
-The three appearance modes draw on [Kibo UI’s theme switcher](https://21st.dev/@haydenbleasel/components/theme-switcher), implemented here with native radio controls and CSS.
+The theme switcher uses a single keyboard-accessible sun/moon button in the header.

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import CommandPalette from './components/CommandPalette';
 import AsciiFire from './components/AsciiFire';
@@ -12,8 +12,15 @@ import type { TopicId } from './knowledge';
 export default function App() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [topic, setTopic] = useState<TopicId>('cs');
-  const [paused, setPaused] = useState(false);
-  const toggleMotion = () => setPaused(current => !current);
+  const [theme, setTheme] = useState<'light' | 'dark'>(() =>
+    document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem('theme', theme);
+    } catch { /* Keep the selection for this page when storage is blocked. */ }
+  }, [theme]);
 
   useEffect(() => {
     const openSearch = (event: KeyboardEvent) => {
@@ -55,11 +62,12 @@ export default function App() {
   return (
     <>
       <a className="skip" href="#projects">Skip to projects</a>
-      <Navbar openSearch={() => setSearchOpen(true)} paused={paused} onToggleMotion={toggleMotion} />
+      <Navbar openSearch={() => setSearchOpen(true)} theme={theme}
+        onToggleTheme={() => setTheme(current => current === 'dark' ? 'light' : 'dark')} />
       {searchOpen && <CommandPalette onSelect={setTopic} onClose={() => setSearchOpen(false)} />}
       <main>
-        <AsciiFire paused={paused} />
-        <Hero paused={paused} onToggleMotion={toggleMotion} />
+        <AsciiFire theme={theme} />
+        <Hero />
         <About />
         <ProjectShowcase onSelect={setTopic} />
         <Background selected={topic} onSelect={setTopic} />

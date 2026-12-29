@@ -1,10 +1,10 @@
 import { useEffect, useRef } from 'react';
-import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Pause, Play } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react';
 import { profile } from '../data';
 import Sketches from './Sketches';
 import './Hero.css';
 
-function HeroArt({ paused }: { paused: boolean }) {
+function HeroArt() {
   const layer = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -16,7 +16,7 @@ function HeroArt({ paused }: { paused: boolean }) {
       art.style.removeProperty('--dy');
     };
     const move = (e: PointerEvent) => {
-      if (paused || !motion.matches || e.pointerType !== 'mouse') return;
+      if (!motion.matches || e.pointerType !== 'mouse') return;
       const box = hero.getBoundingClientRect();
       art.style.setProperty('--dx', ((e.clientX - box.left) / box.width - .5) * 24 + 'px');
       art.style.setProperty('--dy', ((e.clientY - box.top) / box.height - .5) * 24 + 'px');
@@ -28,7 +28,7 @@ function HeroArt({ paused }: { paused: boolean }) {
       hero.removeEventListener('pointerleave', reset);
       reset();
     };
-  }, [paused]);
+  }, []);
 
   return (
     <div ref={layer} className="hero-art" aria-hidden="true">
@@ -37,15 +37,12 @@ function HeroArt({ paused }: { paused: boolean }) {
   );
 }
 
-export default function Hero({ paused, onToggleMotion }: {
-  paused: boolean;
-  onToggleMotion: () => void;
-}) {
+export default function Hero() {
   const [first, last] = profile.name.split(' ');
 
   return (
-    <section id="hero" className="hero" data-paused={paused} aria-labelledby="name">
-      <HeroArt paused={paused} />
+    <section id="hero" className="hero" aria-labelledby="name">
+      <HeroArt />
       <div className="intro">
         <div className="status"><i />Available for work</div>
         <h1 id="name" aria-label={profile.name + '.'}>
@@ -73,10 +70,6 @@ export default function Hero({ paused, onToggleMotion }: {
         <a className="explore" href="#about" aria-label="Scroll to explore About me">
           <span className="mouse" /> Scroll to explore
         </a>
-        <button className="motion-control" onClick={onToggleMotion}
-          aria-label={paused ? 'Play motion' : 'Pause motion'}>
-          {paused ? <Play /> : <Pause />} <span>{paused ? 'Play' : 'Pause'} motion</span>
-        </button>
       </div>
     </section>
   );

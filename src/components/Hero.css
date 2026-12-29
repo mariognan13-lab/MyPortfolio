@@ -91,13 +91,13 @@ h1 {
   color: var(--muted);
 }
 .socials { display: flex; align-items: center; gap: 7px; margin-left: -8px; }
-.socials, .explore, .motion-control {
+.socials, .explore {
   position: relative;
   isolation: isolate;
   width: fit-content;
   color: var(--ink);
 }
-.socials::before, .explore::before, .motion-control::before {
+.socials::before, .explore::before {
   content: '';
   position: absolute;
   inset: -8px -18px;
@@ -107,7 +107,7 @@ h1 {
   filter: blur(10px);
   pointer-events: none;
 }
-.socials a, .explore, .motion-control {
+.socials a, .explore {
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -119,9 +119,7 @@ h1 {
 .explore { font: 500 .78rem var(--mono); letter-spacing: .02em; }
 .mouse { width: 17px; height: 25px; border: 1.5px solid currentColor; border-radius: 10px; padding: 4px; }
 .mouse::before { content: ''; display: block; width: 2px; height: 6px; border-radius: 5px; margin: auto; background: currentColor; }
-.motion-control { font: 400 .75rem var(--mono); justify-self: end; gap: 8px; }
-.motion-control .lucide { width: 13px; height: 13px; fill: currentColor; stroke-width: 1; }
-.motion-control:hover, .explore:hover, .socials a:hover { color: var(--accent); }
+.explore:hover, .socials a:hover { color: var(--accent); }
 
 /* Four independently positioned figures keep the name legible in every aspect ratio. */
 .hero-art {
@@ -198,9 +196,6 @@ h1 {
   .bio { font-size: .98rem; max-width: min(85vw, 46ch); margin-top: 14px; }
   .hero-foot { bottom: 16px; width: 90%; }
   .socials { gap: 0; }
-  .motion-control { width: 42px; margin-right: -6px; }
-  .motion-control span { display: none; }
-  .motion-control .lucide { height: 16px; width: 16px; }
   .socials .lucide { width: 19px; height: 19px; }
   .explore { font-size: 0; gap: 0; width: 46px; }
   .sketch { width: min(21vw, 110px); }
@@ -300,9 +295,6 @@ h1 {
   .radio path { animation: transmit 3.2s ease-in-out infinite; }
   .radio path:nth-child(2) { animation-delay: .23s; }
   .radio path:last-child { animation-delay: .46s; }
-  .hero[data-paused="true"] :is(.sketch svg, .radio path),
-  .hero[data-paused="true"] .sketch .pulse,
-  .hero[data-paused="true"] :is(.mouse, .status i)::before { animation-play-state: paused; }
   @keyframes rise { from { transform: translateY(110%); } }
   @keyframes draw { from { stroke-dashoffset: 1; } }
   @keyframes float { 50% { transform: translateY(-9px) rotate(-3deg); } }
@@ -312,5 +304,4 @@ h1 {
 }
 @media (prefers-reduced-motion: reduce) {
   .sketch { transform: none; }
-  .motion-control { display: none; }
 }

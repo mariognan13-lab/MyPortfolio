@@ -1,9 +1,12 @@
 import { useEffect, useRef } from 'react';
 
-// Wall of Fire · Blue Plasma · Classic
+// The same flame simulation uses a palette matched to the page theme.
 const preset = { fps: 46, intensity: 8, wind: 3, decay: 1, turbulence: 8, fuelRows: 8 };
 const glyphs = ' .:-=+*#%@';
-const plasma = ['', '#13339b', '#1543d7', '#0057ff', '#007eff', '#00aaff', '#00cdff', '#12e1ff', '#48ecff', '#94fcff'];
+const palettes = {
+  dark: ['', '#13339b', '#1543d7', '#0057ff', '#007eff', '#00aaff', '#00cdff', '#12e1ff', '#48ecff', '#94fcff'],
+  light: ['', '#a41e16', '#c62820', '#de3020', '#ef4a19', '#fa641b', '#ff831f', '#ffa438', '#ffc068', '#ffdf9a'],
+};
 
 // Interpolate between random samples so neighboring cells rise in plumes.
 const samples = Float32Array.from({ length: 4096 }, () => Math.random() * 2 - 1);
@@ -18,7 +21,7 @@ function noise(x: number, y: number) {
   return a + (b - a) * dy;
 }
 
-export default function AsciiFire({ paused }: { paused: boolean }) {
+export default function AsciiFire({ theme }: { theme: 'light' | 'dark' }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const elapsed = useRef(0);
 
@@ -30,6 +33,7 @@ export default function AsciiFire({ paused }: { paused: boolean }) {
     const atlas = document.createElement('canvas');
     const ink = atlas.getContext('2d')!;
     const { fps, intensity, wind, decay, turbulence, fuelRows } = preset;
+    const palette = palettes[theme];
     let cellWidth = 0;
     let cellHeight = 0;
     let frame = 0;
@@ -61,7 +65,7 @@ export default function AsciiFire({ paused }: { paused: boolean }) {
         }
       }
 
-      // A few warm embers drift up through the cooler blue characters.
+      // Embers share the current flame palette.
       for (let i = 0; i < Math.max(6, cols / 10); i++) {
         const age = (time * (.12 + i % 3 * .03) + i * .618) % 1;
         // Keep the highlights away from the heading and copy.
@@ -87,9 +91,9 @@ export default function AsciiFire({ paused }: { paused: boolean }) {
       ink.textAlign = 'center';
       ink.textBaseline = 'middle';
       [...glyphs, '*', "'"].forEach((glyph, i) => {
-        ink.fillStyle = plasma[i] || '#ffe491';
+        ink.fillStyle = palette[i] || (theme === 'light' ? '#ffe491' : '#94fcff');
         if (i >= glyphs.length) {
-          ink.shadowColor = '#ffba40';
+          ink.shadowColor = theme === 'light' ? '#ff7926' : '#00aaff';
           ink.shadowBlur = 3 * scale;
         }
         ink.fillText(glyph, (i + .5) * cellWidth, cellHeight / 2);
@@ -107,7 +111,7 @@ export default function AsciiFire({ paused }: { paused: boolean }) {
     };
     const sync = () => {
       cancelAnimationFrame(frame);
-      if (!document.hidden && !paused && !motion.matches) {
+      if (!document.hidden && !motion.matches) {
         last = next = performance.now();
         frame = requestAnimationFrame(tick);
       }
@@ -123,7 +127,7 @@ export default function AsciiFire({ paused }: { paused: boolean }) {
       motion.removeEventListener('change', sync);
       document.removeEventListener('visibilitychange', sync);
     };
-  }, [paused]);
+  }, [theme]);
 
   return <canvas className="ascii-fire" ref={canvas} aria-hidden="true" />;
 }
