@@ -32,7 +32,6 @@ export default function AsciiFire({ paused }: { paused: boolean }) {
     const { fps, intensity, wind, decay, turbulence, fuelRows } = preset;
     let cellWidth = 0;
     let cellHeight = 0;
-    let visible = false;
     let frame = 0;
     let last = 0;
     let next = 0;
@@ -108,24 +107,19 @@ export default function AsciiFire({ paused }: { paused: boolean }) {
     };
     const sync = () => {
       cancelAnimationFrame(frame);
-      if (visible && !document.hidden && !paused && !motion.matches) {
+      if (!document.hidden && !paused && !motion.matches) {
         last = next = performance.now();
         frame = requestAnimationFrame(tick);
       }
     };
-    const intersection = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      sync();
-    });
     const size = new ResizeObserver(resize);
     size.observe(surface);
-    intersection.observe(surface);
+    sync();
     motion.addEventListener('change', sync);
     document.addEventListener('visibilitychange', sync);
     return () => {
       cancelAnimationFrame(frame);
       size.disconnect();
-      intersection.disconnect();
       motion.removeEventListener('change', sync);
       document.removeEventListener('visibilitychange', sync);
     };

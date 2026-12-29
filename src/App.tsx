@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import CommandPalette from './components/CommandPalette';
+import AsciiFire from './components/AsciiFire';
 import Hero from './components/Hero';
 import About from './components/About';
 import ProjectShowcase from './components/ProjectShowcase';
@@ -11,6 +12,8 @@ import type { TopicId } from './knowledge';
 export default function App() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [topic, setTopic] = useState<TopicId>('cs');
+  const [paused, setPaused] = useState(false);
+  const toggleMotion = () => setPaused(current => !current);
 
   useEffect(() => {
     const openSearch = (event: KeyboardEvent) => {
@@ -52,10 +55,11 @@ export default function App() {
   return (
     <>
       <a className="skip" href="#projects">Skip to projects</a>
-      <Navbar openSearch={() => setSearchOpen(true)} />
+      <Navbar openSearch={() => setSearchOpen(true)} paused={paused} onToggleMotion={toggleMotion} />
       {searchOpen && <CommandPalette onSelect={setTopic} onClose={() => setSearchOpen(false)} />}
       <main>
-        <Hero />
+        <AsciiFire paused={paused} />
+        <Hero paused={paused} onToggleMotion={toggleMotion} />
         <About />
         <ProjectShowcase onSelect={setTopic} />
         <Background selected={topic} onSelect={setTopic} />

@@ -3,7 +3,11 @@ import { Download, Menu, Search, X } from 'lucide-react';
 import { sections } from '../data';
 import Appearance from './Appearance';
 
-export default function Navbar({ openSearch }: { openSearch: () => void }) {
+export default function Navbar({ openSearch, paused, onToggleMotion }: {
+  openSearch: () => void;
+  paused: boolean;
+  onToggleMotion: () => void;
+}) {
   const [active, setActive] = useState('');
   const [menu, setMenu] = useState(false);
   const progress = useRef<HTMLDivElement>(null);
@@ -53,7 +57,7 @@ export default function Navbar({ openSearch }: { openSearch: () => void }) {
         <div className="controls">
           <button className="icon" aria-label="Search portfolio" title="Search (Ctrl or ⌘ + K)"
             onClick={() => { setMenu(false); openSearch(); }}><Search /></button>
-          <Appearance onOpen={() => setMenu(false)} />
+          <Appearance onOpen={() => setMenu(false)} paused={paused} onToggleMotion={onToggleMotion} />
           <a className="btn resume" href="/resume.pdf" download="Mario-Seelam-Resume.pdf">
             Resume <Download />
           </a>

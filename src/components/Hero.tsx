@@ -1,7 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Pause, Play } from 'lucide-react';
 import { profile } from '../data';
-import AsciiFire from './AsciiFire';
 import Sketches from './Sketches';
 import './Hero.css';
 
@@ -38,13 +37,14 @@ function HeroArt({ paused }: { paused: boolean }) {
   );
 }
 
-export default function Hero() {
-  const [paused, setPaused] = useState(false);
+export default function Hero({ paused, onToggleMotion }: {
+  paused: boolean;
+  onToggleMotion: () => void;
+}) {
   const [first, last] = profile.name.split(' ');
 
   return (
     <section id="hero" className="hero" data-paused={paused} aria-labelledby="name">
-      <AsciiFire paused={paused} />
       <HeroArt paused={paused} />
       <div className="intro">
         <div className="status"><i />Available for work</div>
@@ -73,7 +73,7 @@ export default function Hero() {
         <a className="explore" href="#about" aria-label="Scroll to explore About me">
           <span className="mouse" /> Scroll to explore
         </a>
-        <button className="motion-control" onClick={() => setPaused(!paused)}
+        <button className="motion-control" onClick={onToggleMotion}
           aria-label={paused ? 'Play motion' : 'Pause motion'}>
           {paused ? <Play /> : <Pause />} <span>{paused ? 'Play' : 'Pause'} motion</span>
         </button>

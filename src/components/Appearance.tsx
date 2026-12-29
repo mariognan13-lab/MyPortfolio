@@ -4,7 +4,11 @@ import { Check, Monitor, Moon, Sun } from 'lucide-react';
 const modes = { system: Monitor, light: Sun, dark: Moon };
 const accents = ['blue', 'violet', 'mint', 'amber'];
 
-export default function Appearance({ onOpen }: { onOpen: () => void }) {
+export default function Appearance({ onOpen, paused, onToggleMotion }: {
+  onOpen: () => void;
+  paused: boolean;
+  onToggleMotion: () => void;
+}) {
   const { dataset } = document.documentElement;
   const [theme, setTheme] = useState(dataset.theme);
   const [accent, setAccent] = useState(dataset.accent);
@@ -47,6 +51,10 @@ export default function Appearance({ onOpen }: { onOpen: () => void }) {
             ))}
           </div>
         </fieldset>
+        <label className="background-motion">
+          Background motion
+          <input type="checkbox" role="switch" checked={!paused} onChange={onToggleMotion} />
+        </label>
       </div>
     </>
   );

@@ -37,12 +37,51 @@ test('ASCII fire draws blue flames and sparks, and honors motion controls', asyn
   await expect.poll(async () => await frame() !== reduced).toBe(true);
   await page.getByRole('button', { name: 'Pause motion' }).click();
   const paused = await still();
-  await page.getByRole('button', { name: 'Play motion' }).click();
+  await page.locator('#projects').evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
+  await expect(page.locator('#hero')).not.toBeInViewport();
+  await page.getByRole('button', { name: 'Appearance' }).click();
+  const motion = page.getByRole('switch', { name: 'Background motion' });
+  await expect(motion).not.toBeChecked();
+  expect(await still() === paused).toBe(true);
+  await motion.check();
+  await expect(page.getByRole('button', { name: 'Pause motion' })).toBeVisible();
   await expect.poll(async () => await frame() !== paused).toBe(true);
+  await motion.uncheck();
+  await still();
+  await expect(page.getByRole('button', { name: 'Play motion' })).toBeVisible();
+  await motion.check();
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(motion).toBeHidden();
+  await still();
   await page.setViewportSize({ width: 1280, height: 720 });
   await expect(fire).toHaveJSProperty('width', 1280);
   await expect.poll(colors).toBe(true);
 });
+
+for (const [width, height] of [[390, 844], [1440, 900]]) {
+  test(`ASCII fire stays visible and animates across sections at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto('/#about');
+    const fire = page.locator('.ascii-fire');
+    await expect(fire).toHaveCount(1);
+    await expect(fire).toHaveCSS('position', 'fixed');
+    const initial = await fire.boundingBox();
+    // Sample the rendered margin so an opaque section covering a moving canvas fails too.
+    const edge = () => page.screenshot({ clip: { x: 0, y: height - 160, width: 14, height: 152 } });
+    for (const id of ['about', 'projects', 'skills', 'timeline', 'research', 'contact', 'hero']) {
+      const section = page.locator('#' + id);
+      await section.evaluate(el => el.scrollIntoView({ behavior: 'instant' }));
+      await expect(section).toBeInViewport();
+      await expect(fire).toBeInViewport({ ratio: 1 });
+      expect(await fire.boundingBox()).toEqual(initial);
+      const before = await edge();
+      await expect.poll(async () => !(await edge()).equals(before), {
+        message: 'Expected visible fire movement at #' + id,
+      }).toBe(true);
+    }
+  });
+}
 
 test('motion can be paused, resumed and disabled by the device', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
