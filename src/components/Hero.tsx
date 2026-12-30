@@ -54,8 +54,8 @@ export default function Hero() {
             </svg>
           </span>
         </h1>
-        <p className="role">Software Developer <span>&amp;</span> Competitive Programmer</p>
-        <p className="bio">I study Computer Science at PVPSIT and build web apps and machine learning tools, from traffic maps to crop yield forecasts.</p>
+        <p className="role">B.Tech CSE Student <span>&amp;</span> Software Developer</p>
+        <p className="bio">I build web apps and machine learning tools with Python and React. I’m looking for an entry-level software development role.</p>
         <div className="actions">
           <a className="btn primary" href="#projects">View projects <ArrowDown /></a>
           <a className="btn" href="#contact">Get in touch <ArrowUpRight /></a>

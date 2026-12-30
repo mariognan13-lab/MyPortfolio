@@ -2,7 +2,7 @@ export const profile = {
   name: 'Mario Seelam',
   github: 'https://github.com/mariognan13-lab',
   repository: 'https://github.com/mariognan13-lab/MyPortfolio',
-  linkedin: 'https://www.linkedin.com/in/mario-gnan-seelam-959412385',
+  linkedin: 'https://www.linkedin.com/in/mario-gnan-seelam-959412385/',
   email: 'mariognan13@gmail.com',
   phone: '+91 99637 85475',
 };
@@ -11,7 +11,7 @@ export const codingProfiles = [
   ['LeetCode', 'https://leetcode.com/u/6P39JTz2xd/'],
   ['CodeChef', 'https://www.codechef.com/users/blaze_t800'],
   ['Codeforces', 'https://codeforces.com/profile/Mario_001'],
-  ['HackerRank', 'https://www.hackerrank.com/profile/mariognan13'],
+  ['HackerRank', 'https://www.hackerrank.com/mariognan13'],
 ];
 
 export const sections = [
@@ -29,11 +29,12 @@ export const projects = [
     title: 'Traffic IQ',
     category: 'Full stack',
     repo: 'fsd_project',
-    stack: ['Next.js', 'FastAPI', 'Mapbox'],
-    summary: 'Plan a route and see where traffic slows down, which toll plazas are ahead and where to stop for food.',
+    demo: 'https://trafficiq-web-2d39.onrender.com',
+    stack: ['Next.js', 'React', 'FastAPI', 'MongoDB', 'TypeScript', 'TomTom'],
+    summary: 'Plan a city trip, check traffic and incidents, and find tolls and nearby restaurants along your route.',
     details: [
-      'The Next.js dashboard lets drivers compare road conditions and toggle traffic, toll and restaurant layers independently.',
-      'A Python API combines routing and traffic data with places from OpenStreetMap. A Folium map keeps the dashboard usable without a Mapbox token.',
+      'I combined TomTom, HERE, Nominatim, OSRM and OpenStreetMap in one dashboard for routing and traffic analysis.',
+      'MongoDB stores sessions and private routes and places. I used Argon2id for passwords and added CSRF protection and rate limits.',
     ],
   },
   {
@@ -42,23 +43,24 @@ export const projects = [
     category: 'Machine learning',
     repo: 'Rice-yield-predictor',
     demo: 'https://rice-yield-predictor-lets-go.streamlit.app/',
-    stack: ['Python', 'XGBoost', 'Streamlit'],
-    summary: 'Estimate a rice harvest in kilograms for one field or upload a CSV to compare several fields at once.',
+    stack: ['Python', 'XGBoost', 'scikit-learn', 'Streamlit', 'pandas'],
+    summary: 'Enter crop and weather data for one field or upload a CSV to forecast rice yields.',
     details: [
-      'Our four-person lab team compared nine regression models using 2,338 unique field records from six agricultural blocks in Tamil Nadu.',
-      'XGBoost achieved a test R² of 0.9904 and a mean absolute error of about 656 kg per field. The Streamlit app lets users compare models and enter crop, soil and weather data.',
+      'I compared nine regression models using five-fold cross-validation. I fit each preprocessing step on the training data alone to prevent data leakage.',
+      'XGBoost achieved an R² of 0.9904 and a root mean squared error of 905 kg. The Streamlit app offers model comparisons and yield recommendations.',
     ],
   },
   {
-    id: 'crime',
-    title: 'CrimeAlert Pulse',
-    category: 'Web development',
-    repo: 'Capstone-project',
-    stack: ['Next.js', 'TypeScript', 'MediaDevices'],
-    summary: 'A crime reporting prototype that lets users capture photos and video in the browser and track incident status.',
+    id: 'startup',
+    title: 'StartupGen AI',
+    category: 'Full stack AI',
+    repo: 'StartUp-GENAI',
+    demo: 'https://startup-genai.mariognan13.workers.dev',
+    stack: ['React', 'Vite', 'FastAPI', 'MongoDB', 'Groq AI', 'Tavily'],
+    summary: 'Research competitors, test a startup idea and generate a SWOT analysis and business plan.',
     details: [
-      'I built the original responsive reporting interface with JavaScript and Bootstrap. It uses the browser camera so users can attach evidence without switching apps.',
-      'The current Next.js version groups reports by urgency and status, with a dashboard for reviewing recent activity. It uses local data and simulated updates for demonstrations.',
+      'I built a React workspace where founders can compare ideas, track milestones and get AI mentoring tailored to each project.',
+      'The FastAPI backend uses JWT authentication and lets users save reports and export them as PDF, DOCX or PPTX files.',
     ],
   },
 ];
@@ -75,7 +77,7 @@ export const education = [
     date: '2025 – 2028 (expected)',
     title: 'B.Tech in Computer Science',
     school: 'Prasad V. Potluri Siddhartha Institute of Technology',
-    grade: '8.5 CGPA',
+    grade: '8.7 CGPA',
     detail: 'Coursework in algorithms, operating systems, databases and computer networks.',
   },
   {
@@ -106,11 +108,6 @@ export const credentials = [
     url: badge('8a244b4c-67a8-43a0-9b23-e9224f71478e'),
   },
   {
-    id: 'cloud-internship', topic: 'Cloud & Linux', title: 'Cloud Virtual Internship', issuer: 'EduSkills Foundation',
-    summary: 'Guided exercises in virtualization, cloud service models and deployment.',
-    url: 'https://certificate.eduskillsfoundation.org/verify/493dbf6d1219f2f15641/493dbf6d1219f2f15641',
-  },
-  {
     id: 'python-1', topic: 'Python', title: 'Python Essentials 1', issuer: 'Cisco Networking Academy',
     summary: 'Control flow, functions, data collections and error handling in Python.',
     url: badge('57ed4973-b3d8-4146-9f0a-0e64b34975a5'),
@@ -124,13 +121,5 @@ export const credentials = [
     id: 'responsive', topic: 'Web development', title: 'Responsive Web Design', issuer: 'freeCodeCamp',
     summary: 'Building accessible layouts with semantic HTML, CSS Grid, Flexbox and media queries.',
     url: 'https://www.freecodecamp.org/certification/mario-01/responsive-web-design',
-  },
-  {
-    id: 'machine-learning', topic: 'Machine learning', title: 'Machine Learning Foundation', issuer: 'Infosys Springboard',
-    summary: 'Data preparation, supervised and unsupervised learning, and model evaluation.',
-  },
-  {
-    id: 'python-foundation', topic: 'Python', title: 'Python Foundation', issuer: 'Infosys Springboard',
-    summary: 'Breaking problems into functions, debugging programs and processing data.',
   },
 ];

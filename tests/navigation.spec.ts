@@ -11,7 +11,7 @@ test('certification search preserves the selected skills topic across categories
     ['Cloud Architecting', 'aws-architecture'],
     ['Python Essentials 1', 'python-1'],
     ['Responsive Web Design', 'responsive'],
-    ['Machine Learning Foundation', 'machine-learning'],
+    ['Red Hat System Administration I', 'linux'],
   ]) {
     await test.step(title, async () => {
       await page.getByRole('button', { name: 'Search portfolio' }).click();
@@ -49,7 +49,7 @@ test('search recovers from no results and restores keyboard focus when dismissed
   await expect(input).toBeFocused();
   await expect(dialog).toBeVisible();
 
-  await input.fill('Mapbox');
+  await input.fill('TomTom');
   await expect(dialog.getByRole('status')).toHaveCount(0);
   await expect(dialog.getByRole('link')).toHaveCount(2);
   const project = dialog.getByRole('link', { name: 'Traffic IQ Projects', exact: true });
@@ -78,43 +78,29 @@ test('search recovers from no results and restores keyboard focus when dismissed
   await expect(trigger).toBeFocused();
 });
 
-test('project navigation wraps in both directions and supports keyboard navigation', async ({ page }) => {
+test('project cards flip independently and keep keyboard focus on the visible side', async ({ page }) => {
   await page.goto('./#projects');
-  const trigger = page.getByRole('button', { name: 'View details for Traffic IQ' });
-  await trigger.click();
-  const dialog = page.getByRole('dialog');
-  const close = dialog.getByRole('button', { name: 'Close dialog' });
-  const next = dialog.getByRole('button', { name: 'Next', exact: true });
-  await expect(close).toBeFocused();
-  await page.keyboard.press('Control+k');
-  await expect(page.getByRole('dialog')).toHaveCount(1);
-  await expect(dialog.getByRole('searchbox')).toHaveCount(0);
-  for (const target of [
-    dialog.getByRole('region', { name: 'Traffic IQ details', exact: true }),
-    dialog.getByRole('link', { name: 'GitHub repository for Traffic IQ' }),
-    dialog.getByRole('button', { name: 'Previous', exact: true }),
-    next,
+  for (const [title, detail, repo, demo] of [
+    ['Traffic IQ', 'Argon2id', 'fsd_project', 'https://trafficiq-web-2d39.onrender.com'],
+    ['Rice Yield Predictor', '905 kg', 'Rice-yield-predictor', 'https://rice-yield-predictor-lets-go.streamlit.app/'],
+    ['StartupGen AI', 'PPTX', 'StartUp-GENAI', 'https://startup-genai.mariognan13.workers.dev'],
   ]) {
+    const card = page.getByRole('article', { name: title });
+    const trigger = card.getByRole('button', { name: 'View details for ' + title });
+    await trigger.press('Enter');
+    await expect(card.getByRole('button', { name: 'Back to summary for ' + title })).toBeFocused();
+    await expect(card.getByRole('paragraph').filter({ hasText: detail })).toBeVisible();
+    await expect(trigger).toHaveCount(0);
     await page.keyboard.press('Tab');
-    await expect(target).toBeFocused();
+    const live = card.getByRole('link', { name: 'Open ' + title + ' live' });
+    await expect(live).toBeFocused();
+    await expect(live).toHaveAttribute('href', demo);
+    await expect(card.getByRole('link', { name: 'GitHub repository for ' + title }))
+      .toHaveAttribute('href', 'https://github.com/mariognan13-lab/' + repo);
   }
-  await page.keyboard.press('Shift+Tab');
-  await expect(dialog.getByRole('button', { name: 'Previous', exact: true })).toBeFocused();
-
-  await page.keyboard.press('Enter');
-  await expect(dialog.getByRole('heading', { name: 'CrimeAlert Pulse', exact: true })).toBeVisible();
-  await expect(dialog.getByRole('link', { name: 'GitHub repository for CrimeAlert Pulse' }))
-    .toHaveAttribute('href', 'https://github.com/mariognan13-lab/Capstone-project');
-
-  for (const title of ['Traffic IQ', 'Rice Yield Predictor', 'CrimeAlert Pulse', 'Traffic IQ']) {
-    await next.click();
-    await expect(dialog.getByRole('heading', { name: title, exact: true })).toBeVisible();
-    await expect(dialog.getByRole('region', { name: title + ' details', exact: true })).toBeVisible();
-    await expect(next).toBeFocused();
-  }
-  await close.click();
-  await expect(dialog).toHaveCount(0);
-  await expect(trigger).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('button', { name: 'View details for StartupGen AI' })).toBeFocused();
+  await expect(page.getByRole('button', { name: /Back to summary/ })).toHaveCount(2);
 });
 
 test('skills map enforces zoom limits and shares topic selection with the expanded map', async ({ page }) => {

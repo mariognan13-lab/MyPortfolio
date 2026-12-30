@@ -11,10 +11,10 @@ export default function About() {
       </div>
       <div className="story" data-reveal>
         <h2 id="about-title"><small aria-hidden="true">01</small>About me<span>.</span></h2>
-        <p>I’m Mario, a Computer Science student at <a href="#timeline">PVPSIT</a>, on track to graduate in 2028. I’m looking for my first role as a software developer.</p>
-        <p>I built <a href="#traffic">Traffic IQ</a> to put road conditions, tolls and food stops on one map. For our <a href="#rice">rice yield project</a>, my lab team compared nine models using data from 2,338 fields.</p>
+        <p>I’m Mario, a Computer Science student at <a href="#timeline">PVPSIT</a>. I expect to graduate in 2028. My projects combine web development, machine learning and data structures.</p>
+        <p>I built <a href="#traffic">Traffic IQ</a> to help drivers plan city trips and <a href="#startup">StartupGen AI</a> to help founders research ideas. For <a href="#rice">Rice Yield Predictor</a>, I compared nine models to see how well they forecast a harvest.</p>
         <div id="coding-profiles">
-          <p>I also solve competitive programming problems in C++ and earned five stars for problem solving on HackerRank.</p>
+          <p>I practice trees, graphs, sorting and searching in C++. I earned five stars for problem solving on HackerRank.</p>
           <div className="actions">
             {codingProfiles.map(([label, url]) => (
               <a className="link" href={url} key={url} target="_blank" rel="noreferrer">{label} <ArrowUpRight /></a>

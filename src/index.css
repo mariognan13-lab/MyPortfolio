@@ -216,31 +216,34 @@ nav a:is(:hover, [aria-current])::after { transform: scaleX(1); }
 .section-heading { gap: 10px; flex-wrap: wrap; }
 .section-heading .link { color: var(--muted); }
 .section-heading .link:hover { color: var(--accent); }
-.project {
+.project-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.project { perspective: 1200px; }
+.project-turn { height: 100%; display: grid; transform-style: preserve-3d; }
+.project-turn[data-flipped="true"], .project-face:last-child { transform: rotateY(180deg); }
+.project-face {
   position: relative;
-  display: grid;
-  grid-template-columns: 1.12fr 1fr;
-  align-items: center;
-  gap: 7%;
-}
-.project + .project { margin-top: clamp(52px, 6vw, 92px); }
-.project-art {
-  overflow: hidden;
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(18px, 2vw, 28px);
+  border: 1px solid var(--line);
   border-radius: 16px;
-  background: color-mix(in srgb, var(--project-color) 12%, var(--panel));
+  background: var(--panel);
+  backface-visibility: hidden;
 }
-.project-art img { width: 100%; aspect-ratio: 16/9; object-fit: cover; transition: transform .55s var(--ease); }
+.project-face:has(button:is(:hover, :focus-visible)) { border-color: var(--project-color); }
+.project-face p + p { margin-top: 12px; }
 #traffic { --project-color: var(--accent); }
 #rice { --project-color: var(--green); }
-#crime { --project-color: var(--red); }
+#startup { --project-color: var(--red); }
 .project small, .project .link:hover { color: var(--project-color); }
 .project small { font-size: .77rem; letter-spacing: .08em; text-transform: uppercase; }
 .project .link:first-child { color: var(--ink); }
 .project button::after { position: absolute; z-index: 1; content: ''; inset: 0; border-radius: 16px; }
 .project a { position: relative; z-index: 2; }
-.project h3 { margin: 10px 0 12px; font-size: clamp(1.7rem, 2.7vw, 2.58rem); letter-spacing: -.05em; }
-.project p { font-size: 1rem; line-height: 1.7; max-width: 47ch; }
-.project-links { flex-wrap: wrap; gap: 4px 25px; margin-top: 22px; }
+.project h3 { margin: 10px 0 12px; font-size: clamp(1.55rem, 2.2vw, 1.95rem); letter-spacing: -.05em; }
+.project p { font-size: .96rem; line-height: 1.65; }
+.project-links { flex-wrap: wrap; gap: 4px 18px; margin-top: auto; padding-top: 20px; }
 .project-links a, footer { color: var(--muted); }
 .tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
 .tags a {
@@ -255,21 +258,6 @@ nav a:is(:hover, [aria-current])::after { transform: scaleX(1); }
   background-color: color-mix(in srgb, var(--project-color, var(--accent)) 10%, var(--panel));
   color: var(--project-color, var(--accent));
 }
-.project-dialog > div { display: flex; flex-direction: column; max-height: calc(88dvh - 2px); }
-.project-content { overflow-y: auto; overscroll-behavior: contain; padding-inline: 8px; margin-inline: -8px; }
-.project-content:focus-visible { outline-offset: 0; }
-.project-dialog .dialog-head, .project-pager { flex: none; }
-.project-pager {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  border-top: 1px solid var(--line);
-  padding-top: 12px;
-  margin-top: 14px;
-}
-.project-pager .link { font-size: .86rem; }
-.project-pager small { white-space: nowrap; }
 
 /* Skills and academic background */
 .skill-groups {
@@ -389,11 +377,14 @@ dialog > div { padding: clamp(18px, 4vw, 28px); }
 .dialog-head { margin-bottom: 18px; }
 .dialog-head h2 { font-size: 1.65rem; }
 dialog p, dialog .actions { margin-top: 16px; }
-.detail-art { width: 100%; border-radius: 10px; aspect-ratio: 16/9; object-fit: cover; }
 .results { overflow: auto; max-height: 46dvh; margin-top: 15px; }
 .results a { display: flex; align-items: center; justify-content: space-between; padding: 10px; border-radius: 6px; }
 .results a:focus-visible { outline-offset: -3px; }
 
+@media (max-width: 1220px) {
+  .project-links { gap: 0 12px; }
+  .project-links .link { font-size: .84rem; }
+}
 @media (max-width: 1120px) {
   .wrap { width: 91%; }
   nav { gap: 18px; }
@@ -401,8 +392,9 @@ dialog p, dialog .actions { margin-top: 16px; }
   .resume { margin-left: 6px; }
   .credentials { column-gap: 32px; }
   .skill-groups { grid-template-columns: repeat(2, 1fr); }
-  .project { gap: 5%; grid-template-columns: 1fr 1fr; }
-  .project-links { gap: 0 18px; margin-top: 12px; }
+}
+@media (max-width: 1023px) {
+  .project-list { grid-template-columns: 1fr; }
 }
 @media (max-width: 990px) {
   :root { --header: 66px; }
@@ -431,8 +423,6 @@ dialog p, dialog .actions { margin-top: 16px; }
   .story p { font-size: .975rem; }
   .project p { font-size: .94rem; }
   .project .tags a { font-size: .74rem; }
-  .project-links .link { font-size: .85rem; }
-  .project-art img { aspect-ratio: 1.36; }
 }
 @media (max-width: 767px) {
   .ascii-fire {
@@ -447,11 +437,8 @@ dialog p, dialog .actions { margin-top: 16px; }
   .section-heading { gap: 4px 18px; }
   h2 > small { gap: 9px; margin-right: 12px; font-size: .78rem; }
   h2 > small::after { width: 24px; }
-  .project { display: flex; flex-direction: column; align-items: stretch; gap: 24px; }
-  .project-art img { aspect-ratio: 16/9; }
   .project h3 { margin: 6px 0 9px; }
-  .project p { max-width: none; }
-  .project-links { gap: 0 20px; }
+  .project-links { gap: 0 clamp(12px, 4vw, 20px); }
   .education article { display: flex; flex-direction: column; }
   .education article h3 { font-size: 1.24rem; }
   .education strong { padding-top: 0; }
@@ -479,11 +466,6 @@ dialog p, dialog .actions { margin-top: 16px; }
   .project-links .link, footer .link { font-size: .8rem; }
   .project-links .lucide { width: 15px; }
 }
-@media (max-height: 500px) {
-  .project-dialog > div { padding-block: 8px; }
-  .project-dialog .dialog-head { margin-bottom: 8px; }
-  .project-pager { margin-top: 8px; padding-top: 4px; }
-}
 
 @media (hover: hover) {
   .portrait:hover img { filter: grayscale(0); }
@@ -491,7 +473,7 @@ dialog p, dialog .actions { margin-top: 16px; }
 @media (prefers-reduced-motion: no-preference) {
   [data-reveal].entered { animation: arrive .62s var(--ease); }
   @keyframes arrive { from { opacity: 0; transform: translateY(18px); } }
-  .project:has(button:is(:hover, :focus-visible)) img { transform: scale(1.055); }
+  .project-turn { transition: transform .5s ease-in-out; }
   .btn:is(:hover, :focus-visible), .link:is(:hover, :focus-visible) { transition: background-color .16s, border-color .16s; }
   .credentials summary svg, .link svg, .btn svg, .socials svg { transition: transform .2s; }
   .link:is(:hover, :focus-visible) .lucide-arrow-up-right, .btn:hover .lucide-arrow-up-right { transform: translate(2px, -2px); }
@@ -499,7 +481,7 @@ dialog p, dialog .actions { margin-top: 16px; }
   .link:is(:hover, :focus-visible) .lucide-arrow-left { transform: translateX(-3px); }
   .socials a:hover svg { transform: translateY(-3px); }
   .btn:hover .lucide-arrow-down { transform: translateY(3px); }
-  .project-content, dialog[open] > div, nav.expanded,
+  dialog[open] > div, nav.expanded,
   .credentials details:not([hidden]) { animation: arrive .28s var(--ease); }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -72,18 +72,19 @@ test('the theme toggle works when local storage is blocked', async ({ page }) =>
   expect(errors).toEqual([]);
 });
 
-test('project dialogs stay navigable and restore focus', async ({ page }) => {
+test('project cards flip in place on narrow screens', async ({ page }) => {
   await page.setViewportSize({ width: 380, height: 650 });
   await page.goto('./#projects');
-  const trigger = page.getByRole('button', { name: 'View details for Traffic IQ' });
-  await trigger.click();
-  await expect(page.getByRole('dialog').getByRole('heading', { name: 'Traffic IQ' })).toBeVisible();
-  await page.getByRole('button', { name: 'Next' }).click();
-  await expect(page.getByRole('dialog').getByRole('heading', { name: 'Rice Yield Predictor' })).toBeVisible();
-  await expect(page.getByRole('dialog').getByRole('button', { name: 'Close dialog' })).toBeInViewport();
-  await expect(page.getByRole('dialog').locator('.project-content')).toHaveCSS('overflow-y', 'auto');
-  await page.keyboard.press('Escape');
-  await expect(trigger).toBeFocused();
+  const card = page.getByRole('article', { name: 'Traffic IQ' });
+  await expect(page.locator('#projects img')).toHaveCount(0);
+  await page.evaluate(() => document.fonts.ready);
+  const before = await card.boundingBox();
+  await card.click({ position: { x: 60, y: 60 } });
+  await expect(card.getByRole('button', { name: 'Back to summary for Traffic IQ' })).toBeFocused();
+  await expect(card.getByRole('link', { name: 'TomTom on the skills map' })).toHaveCount(0);
+  expect(await card.boundingBox()).toEqual(before);
+  await card.getByRole('button').click();
+  await expect(card.getByRole('link', { name: 'TomTom on the skills map' })).toBeVisible();
 });
 
 test('skills map supports search, connections and keyboard navigation', async ({ page }) => {
@@ -110,7 +111,7 @@ test('skills map supports search, connections and keyboard navigation', async ({
 
 test('technology links, zoom and related credentials work together', async ({ page }) => {
   await page.goto('./#projects');
-  await page.getByRole('link', { name: 'Mapbox on the skills map' }).click();
+  await page.getByRole('link', { name: 'TomTom on the skills map' }).click();
   await expect(page.locator('.topic-title')).toHaveText('Computer Networks');
   await page.getByRole('button', { name: 'Zoom in' }).click();
   await expect(page.getByLabel('Zoom level')).toHaveText('125%');

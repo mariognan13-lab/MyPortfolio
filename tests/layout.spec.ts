@@ -125,7 +125,7 @@ test('certification filters respect links from search, the skills map and bookma
   const aws = page.locator('#aws-architecture');
   await python.click();
   await expect(python).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('.credentials details:visible')).toHaveCount(3);
+  await expect(page.locator('.credentials details:visible')).toHaveCount(2);
   await expect(aws).toBeHidden();
   await page.keyboard.press('Control+k');
   await page.getByRole('searchbox').fill('Cloud Architecting');
@@ -144,19 +144,17 @@ test('certification filters respect links from search, the skills map and bookma
   await expect(page.locator('#python-1')).toBeInViewport();
 });
 
-test('resume downloads as a PDF and project artwork loads', async ({ page }) => {
-  await page.goto('./#projects');
-  const images = page.locator('.project-art img');
-  await expect(images.first()).toBeVisible();
-  for (const image of await images.all()) {
-    await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+test('header and About buttons download the same resume PDF', async ({ page }) => {
+  await page.goto('./#about');
+  for (const link of [
+    page.getByRole('banner').getByRole('link', { name: 'Resume' }),
+    page.getByRole('link', { name: 'Download resume' }),
+  ]) {
+    const [download] = await Promise.all([page.waitForEvent('download'), link.click()]);
+    expect(download.suggestedFilename()).toBe('Mario-Seelam-Resume.pdf');
+    expect(await download.failure()).toBeNull();
+    expect(download.url()).toBe(new URL('./resume.pdf', page.url()).href);
   }
-  const [download] = await Promise.all([
-    page.waitForEvent('download'),
-    page.getByRole('banner').getByRole('link', { name: 'Resume' }).click(),
-  ]);
-  expect(download.suggestedFilename()).toBe('Mario-Seelam-Resume.pdf');
-  expect(await download.failure()).toBeNull();
   const file = await page.request.get('./resume.pdf');
   expect(file.headers()['content-type']).toContain('application/pdf');
   expect((await file.body()).subarray(0, 5).toString()).toBe('%PDF-');

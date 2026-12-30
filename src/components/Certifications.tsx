@@ -1,12 +1,11 @@
 import { useRef, useState } from 'react';
-import { ArrowUpRight, Award, BrainCircuit, Braces, ChevronDown, Cloud, PanelsTopLeft, type LucideIcon } from 'lucide-react';
+import { ArrowUpRight, Award, Braces, ChevronDown, Cloud, PanelsTopLeft, type LucideIcon } from 'lucide-react';
 import { credentials } from '../data';
 
 const topicIcons: Record<string, LucideIcon> = {
   'Cloud & Linux': Cloud,
   'Python': Braces,
   'Web development': PanelsTopLeft,
-  'Machine learning': BrainCircuit,
 };
 const filters = ['All', ...new Set(credentials.map(item => item.topic))];
 

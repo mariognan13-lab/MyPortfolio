@@ -42,8 +42,8 @@ export const topics = {
   },
   webdev: {
     label: 'Web Development', category: 'core', position: [19, 40], compact: [17, 34],
-    description: 'I built a browser camera interface for reporting incidents and worked with Next.js and FastAPI to show traffic conditions on a map.',
-    evidence: ['traffic', 'crime', 'responsive'],
+    description: 'I built Traffic IQ with Next.js and used React and Vite for StartupGen AI. Both apps use FastAPI to connect the interface to data and external services.',
+    evidence: ['traffic', 'startup', 'responsive'],
   },
   networks: {
     label: 'Computer Networks', category: 'systems', position: [85, 33], compact: [83, 32],
@@ -62,13 +62,13 @@ export const topics = {
   },
   dbms: {
     label: 'Database Systems', category: 'systems', position: [50, 70], compact: [44, 64],
-    description: 'I design relational schemas, normalize tables and write SQL joins. My coursework also covers indexing and how transactions keep records consistent.',
-    evidence: ['timeline'],
+    description: 'I use SQL for relational data. In Traffic IQ, I used MongoDB to store sessions and keep each user’s saved routes and places private.',
+    evidence: ['traffic', 'startup'],
   },
   ml: {
     label: 'Machine Learning', category: 'ml', position: [85, 70], compact: [82, 72],
-    description: 'Our team compared nine regression models using 2,338 rice field records. XGBoost achieved a test R² of 0.9904, with a mean absolute error of about 656 kg per field.',
-    evidence: ['rice', 'machine-learning'],
+    description: 'I compared nine regression models for rice yield using five-fold cross-validation. XGBoost achieved an R² of 0.9904 and a root mean squared error of 905 kg.',
+    evidence: ['rice'],
   },
   git: {
     label: 'Git & GitHub', category: 'tools', position: [61, 85], compact: [27, 85],
@@ -78,7 +78,7 @@ export const topics = {
   cloud: {
     label: 'Cloud & Linux', category: 'systems', position: [89, 88], compact: [67, 89],
     description: 'AWS Academy introduced me to resilient cloud architectures and identity management. I paired that with hands-on training in Linux administration.',
-    evidence: ['aws-architecture', 'linux', 'cloud-internship'],
+    evidence: ['aws-architecture', 'aws-foundations', 'linux'],
   },
 } satisfies Record<string, Topic>;
 
@@ -98,7 +98,7 @@ export const skillTopics: Record<string, TopicId> = {
   HTML: 'webdev', CSS: 'webdev', 'Tailwind CSS': 'webdev', Bootstrap: 'webdev',
   pandas: 'ml', 'scikit-learn': 'ml', XGBoost: 'ml', Streamlit: 'ml',
   Linux: 'cloud', AWS: 'cloud', Git: 'git', GitHub: 'git', Neovim: 'git',
-  Mapbox: 'networks', MediaDevices: 'webdev',
+  TomTom: 'networks', MongoDB: 'dbms', Vite: 'webdev', 'Groq AI': 'webdev', Tavily: 'webdev',
 };
 
 export const evidenceTitles: Record<string, string> = {

@@ -1,0 +1,128 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[top=0.45in, bottom=0.45in, left=0.5in, right=0.5in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage[hidelinks]{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\hypersetup{
+    pdftitle={Mario Seelam - Resume}, pdfauthor={Mario Seelam},
+    colorlinks=true, urlcolor=blue!65!black, linkcolor=blue!65!black
+}
+
+\titleformat{\section}
+    {\normalsize\bfseries}{}{0em}{}
+    [\vspace{-0.65em}\rule{\textwidth}{0.6pt}]
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+
+\newcommand{\eduEntry}[4]{%
+    \begin{tabularx}{\textwidth}{@{} X r @{}}
+        \textbf{#1} & \textbf{#2} \\
+        \textit{#3} & #4 \\
+    \end{tabularx}\vspace{3pt}
+}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0pt,label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeProjectHeading}[2]{\item \noindent #1\hfill #2}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=*,nosep]}
+\newcommand{\resumeItemListEnd}{\end{itemize}}
+\newcommand{\resumeItem}[1]{\item #1}
+
+\begin{document}
+\begin{center}
+    {\LARGE \textbf{Mario Seelam}} \\[3pt]
+    {\small Student B.Tech CSE} \\[3pt]
+    {\small
+        \href{mailto:mariognan13@gmail.com}{mariognan13@gmail.com} \enspace|\enspace
+        +91 99637 85475 \enspace|\enspace
+        \href{https://github.com/mariognan13-lab}{GitHub} \enspace|\enspace
+        \href{https://www.linkedin.com/in/mario-gnan-seelam-959412385/}{LinkedIn}
+    }
+\end{center}
+\vspace{-4pt}
+
+\section*{Professional Summary}
+{\small
+Computer Science student at PVPSIT building web applications and machine learning tools. Seeking an entry-level software development role where I can apply my experience with Python, React, and data structures.
+}
+
+\section*{Education}
+\eduEntry
+    {B.Tech -- Computer Science}
+    {2025--2028 (expected)}
+    {Prasad V. Potluri Siddhartha Institute of Technology}
+    {8.7 CGPA}
+
+\eduEntry
+    {Diploma in Computer Science}
+    {2022--2025}
+    {A.A.N.M \& V.V.R.S.R Polytechnic, Gudlavalleru}
+    {93.14\%}
+
+\section*{Technical Skills}
+{\small
+\textbf{Languages:} C++, Python, Java, TypeScript, JavaScript, PHP, SQL \\[2pt]
+\textbf{Web Development:} React, Next.js, FastAPI, HTML, CSS, Tailwind CSS, Bootstrap \\[2pt]
+\textbf{Machine Learning:} pandas, scikit-learn, XGBoost, Streamlit \\[2pt]
+\textbf{Systems \& Tools:} Linux, AWS, Git, GitHub, Neovim
+}
+
+\section{Projects}
+\resumeSubHeadingListStart
+  \resumeProjectHeading
+    {\textbf{Traffic IQ} $|$ \emph{Next.js, React, FastAPI, MongoDB, TypeScript, TomTom}}
+    {\href{https://github.com/mariognan13-lab/fsd_project}{GitHub} $|$ \href{https://trafficiq-web-2d39.onrender.com}{Live}}
+    \resumeItemListStart
+      \resumeItem{Developed a city travel dashboard for traffic analysis, route planning, incident monitoring, nearby restaurant discovery, and toll location visualization.}
+      \resumeItem{Implemented secure Argon2id authentication, MongoDB-backed sessions and private saved places/routes, CSRF protection, rate limiting, and integrations with TomTom, HERE, Nominatim, OSRM, and OpenStreetMap.}
+    \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\textbf{Rice Yield Predictor} $|$ \emph{Python, XGBoost, scikit-learn, Streamlit, Pandas}}
+    {\href{https://github.com/mariognan13-lab/Rice-yield-predictor}{GitHub} $|$ \href{https://rice-yield-predictor-lets-go.streamlit.app/}{Live}}
+    \resumeItemListStart
+      \resumeItem{Developed an ML pipeline to predict paddy yield using agronomic and climatic features, evaluating nine regression models with 5-fold cross-validation and leakage-free preprocessing.}
+      \resumeItem{Built an interactive Streamlit application for yield forecasts, batch CSV predictions, model comparison, and yield recommendations; achieved \textbf{0.9904 R\textsuperscript{2}} and 905 kg RMSE with XGBoost.}
+    \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\textbf{StartupGen AI} $|$ \emph{React, Vite, FastAPI, MongoDB, Groq AI, Tavily}}
+    {\href{https://github.com/mariognan13-lab/StartUp-GENAI}{GitHub} $|$ \href{https://startup-genai.mariognan13.workers.dev}{Live}}
+    \resumeItemListStart
+      \resumeItem{Built a full-stack AI platform that validates startup ideas, conducts market and competitor research, generates SWOT analyses and business plans, and provides project-level AI mentoring.}
+      \resumeItem{Implemented JWT authentication, milestone tracking, startup comparisons, saved reports, and dynamic PDF, DOCX, and PPTX exports using a modular FastAPI backend and React frontend.}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\section*{Programming \& Events}
+{\small
+\textbf{Competitive Programming:}
+\href{https://leetcode.com/u/6P39JTz2xd/}{LeetCode} \enspace|\enspace
+\href{https://www.codechef.com/users/blaze_t800}{CodeChef} \enspace|\enspace
+\href{https://codeforces.com/profile/Mario_001}{Codeforces} \enspace|\enspace
+\href{https://www.hackerrank.com/mariognan13}{HackerRank} \\[2pt]
+\textbf{Highlights:} Earned five stars for problem solving on HackerRank. Practiced trees, graphs, sorting, and searching in C++. \\[2pt]
+\textbf{Hackathons \& Events:} Participated in the 36-hour Mission Schr\"{o}dinger's Cat hackathon at SRM University-AP (2026) and the 24-hour VVIT 2K25 hackathon, as well as Digital Campus 2.0 on Google Cloud at VR Siddhartha (2026) and YARIN (2026) at PVPSIT.
+}
+
+\section*{Certifications \& Training}
+{\small
+\setlength{\multicolsep}{2pt}
+\begin{multicols}{2}
+\begin{itemize}[leftmargin=1.2em, itemsep=1.5pt, topsep=0pt]
+    \item \textbf{AWS Academy:} \href{https://www.credly.com/badges/766083af-e63e-4ac9-857b-73d8bbff9ae1/public_url}{Cloud Architecting}, \href{https://www.credly.com/badges/599fb937-d57d-41b1-b33b-639b95aa714a/public_url}{Cloud Foundations}
+    \item \textbf{Red Hat Academy:} Red Hat System Administration I
+    \item \textbf{Cisco:} Python Essentials 1, Python Essentials 2
+    \item \textbf{freeCodeCamp:} Responsive Web Design
+\end{itemize}
+\end{multicols}
+}
+\end{document}

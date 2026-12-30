@@ -49,7 +49,7 @@ export default function Background({ selected, onSelect }: TopicSelection) {
         </div>
         <details>
           <summary>Hackathons &amp; events <ChevronDown /></summary>
-          <p>I participated in the 36-hour Mission Schrödinger’s Cat hackathon at SRM University-AP and the 24-hour VVIT 2K25 hackathon. I also took part in Digital Campus 2.0 on Google Cloud and the ISTE student chapter’s YARIN event at PVPSIT.</p>
+          <p>I took part in the 24-hour VVIT 2K25 hackathon. In 2026, I joined the 36-hour Mission Schrödinger’s Cat hackathon at SRM University-AP, Digital Campus 2.0 on Google Cloud at VR Siddhartha and YARIN at PVPSIT.</p>
         </details>
       </section>
 
