@@ -6,7 +6,7 @@ export default function About() {
   return (
     <section id="about" className="wrap block-section about" aria-labelledby="about-title">
       <div className="portrait" data-reveal>
-        <img src={portrait} alt="Illustrated portrait of Mario Seelam" width="768" height="768" loading="lazy" />
+        <img src={portrait} alt="Portrait of Mario Seelam" width="768" height="768" loading="lazy" />
         <span aria-hidden="true">&lt;/&gt;</span>
       </div>
       <div className="story" data-reveal>

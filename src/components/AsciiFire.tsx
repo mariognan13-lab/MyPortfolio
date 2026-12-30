@@ -4,8 +4,16 @@ import { useEffect, useRef } from 'react';
 const preset = { fps: 46, intensity: 8, wind: 3, decay: 1, turbulence: 8, fuelRows: 8 };
 const glyphs = ' .:-=+*#%@';
 const palettes = {
-  dark: ['', '#13339b', '#1543d7', '#0057ff', '#007eff', '#00aaff', '#00cdff', '#12e1ff', '#48ecff', '#94fcff'],
-  light: ['', '#ff8500', '#ff7600', '#ff6500', '#ff5100', '#ff3b0a', '#ff2912', '#ff2018', '#f91b18', '#f5151b'],
+  dark: {
+    flame: ['transparent', '#13339b', '#1543d7', '#0057ff', '#007eff', '#00aaff', '#00cdff', '#12e1ff', '#48ecff', '#94fcff'],
+    spark: '#ffed63',
+    glow: '#ffb800',
+  },
+  light: {
+    flame: ['transparent', '#74142666', '#90132388', '#aa1420aa', '#c51821cc', '#dc211b', '#f33617', '#ff6113', '#ff950e', '#ffcf24'],
+    spark: '#ffbd12',
+    glow: '#ff7100',
+  },
 };
 
 // Interpolate between random samples so neighboring cells rise in plumes.
@@ -65,7 +73,7 @@ export default function AsciiFire({ theme }: { theme: 'light' | 'dark' }) {
         }
       }
 
-      // Embers share the current flame palette.
+      // The two glowing embers follow the flame glyphs in the atlas.
       for (let i = 0; i < Math.max(6, cols / 10); i++) {
         const age = (time * (.12 + i % 3 * .03) + i * .618) % 1;
         // Keep the highlights away from the heading and copy.
@@ -91,10 +99,12 @@ export default function AsciiFire({ theme }: { theme: 'light' | 'dark' }) {
       ink.textAlign = 'center';
       ink.textBaseline = 'middle';
       [...glyphs, '*', "'"].forEach((glyph, i) => {
-        ink.fillStyle = palette[i] || (theme === 'light' ? '#ff7200' : '#94fcff');
         if (i >= glyphs.length) {
-          ink.shadowColor = theme === 'light' ? '#ff5100' : '#00aaff';
+          ink.fillStyle = palette.spark;
+          ink.shadowColor = palette.glow;
           ink.shadowBlur = 3 * scale;
+        } else {
+          ink.fillStyle = palette.flame[i];
         }
         ink.fillText(glyph, (i + .5) * cellWidth, cellHeight / 2);
       });

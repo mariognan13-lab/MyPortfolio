@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('ASCII fire changes between blue and red-orange palettes and respects reduced motion', async ({ page }) => {
+test('ASCII fire shows yellow sparks over blue or red-orange flames and respects reduced motion', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('./');
   const fire = page.locator('.ascii-fire');
@@ -11,13 +11,20 @@ test('ASCII fire changes between blue and red-orange palettes and respects reduc
   const colors = (theme: 'dark' | 'light') => fire.evaluate((canvas: HTMLCanvasElement, theme) => {
     const { data } = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height);
     let blue = 0;
-    let warm = 0;
+    let red = 0;
+    let orange = 0;
+    let yellow = 0;
     for (let i = 0; i < data.length; i += 4) {
       if (data[i + 3] < 40) continue;
-      if (data[i + 2] > data[i] + 100) blue++;
-      if (data[i] > data[i + 2] + 60) warm++;
+      const r = data[i], g = data[i + 1], b = data[i + 2];
+      if (b > r + 100) blue++;
+      if (r > g + 100 && g < 80 && b < 80) red++;
+      if (r > 220 && g >= 80 && g < 170 && b < 60) orange++;
+      if (r > 220 && g >= 170 && b < 130) yellow++;
     }
-    return theme === 'dark' ? blue > 100 && warm === 0 : warm > 100 && blue === 0;
+    return yellow > 0 && (theme === 'dark'
+      ? blue > 100 && red === 0
+      : red > 100 && orange > 0 && blue === 0);
   }, theme);
   await expect.poll(() => colors('dark')).toBe(true);
 
